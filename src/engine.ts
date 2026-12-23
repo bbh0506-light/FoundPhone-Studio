@@ -210,7 +210,7 @@ export function advance(
     if (s.clockRemainderMs >= 60000) {
       s.clockRemainderMs -= 60000;
       const match = s.time.match(/^(\d{1,2}):(\d{2})$/);
-      if (match) {
+      if (match && !w.phone.fixedClock) {
         const value = (Number(match[1]) * 60 + Number(match[2]) + 1) % 1440;
         s.time =
           String(Math.floor(value / 60)).padStart(2, "0") +

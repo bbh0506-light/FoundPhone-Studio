@@ -3,14 +3,16 @@
   "id": "oppa-small-phone",
   "title": "伯贤手机",
   "description": "너꺼의 fromm과 KakaoTalk이 있는 伯贤手机",
-  "revision": 6,
+  "revision": 7,
   "phone": {
-    "owner": "宝贝",
-    "date": "2026-12-23",
-    "time": "11:16",
+    "owner": "伯贤",
+    "date": "2026-10-25",
+    "time": "09:41",
     "battery": 55,
     "network": "5G",
-    "wallpaper": "apple-wwdc26"
+    "wallpaper": "apple-wwdc26",
+    "passcode": "0506",
+    "fixedClock": true
   },
   "installedApps": [
     "appstore",
@@ -672,6 +674,14 @@
         "title": "너꺼",
         "body": "자기야 아프면 바로 말해\n혼자 참지 마",
         "sender": "너꺼",
+        "kind": "text",
+        "meta": {}
+      },
+      {
+        "id": "note-passcode",
+        "title": "锁屏密码",
+        "body": "0506\n生日",
+        "sender": "伯贤",
         "kind": "text",
         "meta": {}
       }
@@ -1438,6 +1448,11 @@
           "type": "notification",
           "key": "",
           "value": "KakaoTalk 너꺼 자기야!!"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "备忘 锁屏密码是生日 0506"
         }
       ]
     },

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createWork } from "./demo";
 import {
+  advance,
   dispatch,
   choose,
   testCondition,
@@ -11,6 +12,16 @@ import { initialRuntime, validateWork, safeMedia } from "./schema";
 import { parseChat, parseCsv } from "./chat";
 import { registry } from "./registry";
 describe("story progression", () => {
+  it("keeps the clock fixed when fixedClock is set", () => {
+    const w = createWork();
+    w.phone.fixedClock = true;
+    const s = advance(w, initialRuntime(w), 5 * 60000);
+    expect(s.time).toBe(w.phone.time);
+    const moving = createWork();
+    expect(advance(moving, initialRuntime(moving), 60000).time).not.toBe(
+      moving.phone.time,
+    );
+  });
   it("reveals clue, unlocks photo and reaches exactly one selected ending", () => {
     const w = createWork();
     const original = initialRuntime(w);

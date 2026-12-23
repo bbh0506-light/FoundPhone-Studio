@@ -106,6 +106,7 @@ export const workSchema = z.object({
     battery: z.number().min(0).max(100),
     network: z.string(),
     notifications: z.boolean(),
+    fixedClock: z.boolean().default(false),
   }),
   apps: z
     .array(

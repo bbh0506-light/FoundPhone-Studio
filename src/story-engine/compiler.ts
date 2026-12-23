@@ -278,6 +278,7 @@ export function compileStory(raw: unknown): { story: Story; work: Work } {
       battery: 86,
       network: "5G",
       notifications: true,
+      fixedClock: false,
       ...s.phone,
     },
     apps: [...registry]

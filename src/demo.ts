@@ -19,6 +19,7 @@ export function createWork(title = "雨停之前"): Work {
       battery: 86,
       network: "5G",
       notifications: true,
+      fixedClock: false,
     },
     apps: registry.map((a) => ({
       id: a.id,
