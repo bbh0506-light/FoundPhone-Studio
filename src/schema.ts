@@ -196,6 +196,21 @@ export function makeItem(partial: Partial<Item> = {}): Item {
 export function validateWork(input: unknown): Work {
   return workSchema.parse(input);
 }
+export function isPhotoWallpaper(value: string) {
+  return /^data:image\/(png|jpeg|webp|gif);base64,/.test(value);
+}
+export function wallpaperClass(value: string) {
+  return isPhotoWallpaper(value) ? "wallpaper-photo" : "wallpaper-" + value;
+}
+export function wallpaperStyle(value: string) {
+  return isPhotoWallpaper(value)
+    ? {
+        backgroundImage: `url("${value}")`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }
+    : undefined;
+}
 export function safeMedia(value: string) {
   return /^data:(image\/(png|jpeg|webp|gif)|audio\/(mpeg|mp3|wav|ogg|webm|mp4)|video\/(mp4|webm));base64,[a-zA-Z0-9+/=\s]+$/.test(
     value,

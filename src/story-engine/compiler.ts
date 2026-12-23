@@ -5,6 +5,7 @@ import {
   nodeSchema,
   validateWork,
   safeMedia,
+  isPhotoWallpaper,
   type Work,
 } from "../schema";
 import { registry } from "../registry";
@@ -116,6 +117,13 @@ export function compileStory(raw: unknown): { story: Story; work: Work } {
     if (names.has(v)) fail(p, "重复 ID: " + v);
     names.add(v);
   };
+  if (
+    s.phone.wallpaper &&
+    (s.phone.wallpaper.startsWith("data:") ||
+      s.phone.wallpaper.includes("://")) &&
+    !(isPhotoWallpaper(s.phone.wallpaper) && safeMedia(s.phone.wallpaper))
+  )
+    fail("phone.wallpaper", "壁纸仅允许主题名或内嵌图片");
   const contacts = new Map(s.contacts.map((c) => [c.id, c]));
   s.contacts.forEach((c, i) => unique(c.id, `contacts.${i}.id`));
   const configuredIds = s.installedApps.map((a) =>

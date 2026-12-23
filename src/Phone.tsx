@@ -57,6 +57,8 @@ import { getApp, type AppPlugin } from "./registry";
 import {
   initialRuntime,
   safeMedia,
+  wallpaperClass,
+  wallpaperStyle,
   type Work,
   type Item,
   type Runtime,
@@ -318,7 +320,8 @@ function PhoneRuntime({
     >
       <KeyboardContext.Provider value={setKeyboard}>
         <div
-          className={`phone-screen wallpaper-${work.phone.wallpaper} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
+          className={`phone-screen ${wallpaperClass(work.phone.wallpaper)} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
+          style={wallpaperStyle(work.phone.wallpaper)}
           data-app={app}
           onDragStart={(e) => e.preventDefault()}
           onPointerDown={(e) => {

@@ -14,6 +14,7 @@ export const layoutSchema = z
     version: z.literal(1),
     workId: z.string(),
     previewLayoutRevision: z.number().int().min(0).default(0),
+    workRevision: z.number().int().min(0).default(0),
     apps: workSchema.shape.apps,
     widgets: z.array(widgetSchema).max(24),
     order: z.array(z.string().max(150)).max(500),
@@ -53,15 +54,23 @@ export function ensureAppStore(work: Work): Work {
       };
 }
 export function defaultLayout(input: Work): DeviceLayout {
+  const authoredStore = input.apps.some((a) => a.id === "appstore");
   const w = ensureAppStore(input);
   return {
     version: 1,
     workId: w.id,
     previewLayoutRevision: w.id === "ui-test-phone-v2" ? 1 : 0,
+    workRevision: w.updatedAt,
     apps: structuredClone(w.apps)
-      .sort((a, b) => (a.id === "appstore" ? -1 : b.id === "appstore" ? 1 : 0))
+      .sort((a, b) =>
+        a.id === "appstore" && a.installed
+          ? -1
+          : b.id === "appstore" && b.installed
+            ? 1
+            : 0,
+      )
       .map((a) =>
-        a.id === "appstore"
+        a.id === "appstore" && !authoredStore
           ? { ...a, installed: true, visible: true, folder: "", dock: false }
           : a,
       ),
@@ -75,6 +84,9 @@ export function validateLayout(raw: unknown, input: Work) {
   const w = ensureAppStore(input);
   const layout = layoutSchema.parse(raw);
   if (layout.workId !== w.id) throw Error("布局属于其他作品");
+  // Story revision bump resets the save; reset the home layout with it so
+  // apps the author removed do not linger on returning players' desktops.
+  if (layout.workRevision !== w.updatedAt) return defaultLayout(input);
   const known = new Set(w.apps.map((a) => a.id));
   if (layout.apps.some((a) => !known.has(a.id))) throw Error("布局含未注册App");
   if (new Set(layout.apps.map((a) => a.id)).size !== layout.apps.length)
@@ -89,7 +101,7 @@ export function validateLayout(raw: unknown, input: Work) {
     ...w.apps.filter((a) => !layout.apps.some((b) => b.id === a.id)),
   );
   const store = layout.apps.find((a) => a.id === "appstore");
-  if (store) {
+  if (store && !input.apps.some((a) => a.id === "appstore")) {
     store.installed = true;
     store.visible = true;
     store.folder = "";

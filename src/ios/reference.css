@@ -741,3 +741,15 @@
   background: #fafafa;
   color: #ffadb7;
 }
+.ios18 .wallpaper-photo {
+  background-color: #1a1a1e;
+}
+.ios18 .wallpaper-photo .wallpaper-orb {
+  display: none;
+}
+.ios18 .wallpaper-photo:not(.in-app) .status-bar,
+.ios18 .wallpaper-photo .app-name,
+.ios18 .wallpaper-photo .home-search {
+  color: white;
+  text-shadow: 0 1px 4px #0009;
+}

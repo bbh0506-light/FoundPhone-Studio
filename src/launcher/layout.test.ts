@@ -117,3 +117,27 @@ it("migrates preview folders once while preserving custom folders and widgets", 
     validateLayout(migrated, w).apps.find((a) => a.id === "wechat")!.folder,
   ).toBe("作者新建文件夹");
 });
+
+it("respects author-removed apps and resets layout on story revision bump", () => {
+  const w = work();
+  w.apps = w.apps.map((a) =>
+    a.id === "appstore" ? { ...a, installed: false, visible: false } : a,
+  );
+  const l = defaultLayout(w);
+  expect(l.apps.find((a) => a.id === "appstore")).toMatchObject({
+    installed: false,
+    visible: false,
+  });
+  const stale = structuredClone(l);
+  stale.workRevision = w.updatedAt - 1;
+  stale.apps.forEach((a) => {
+    a.installed = true;
+    a.visible = true;
+    a.dock = false;
+  });
+  const reset = validateLayout(stale, w);
+  expect(reset.workRevision).toBe(w.updatedAt);
+  expect(reset.apps.filter((a) => a.installed && a.visible)).toEqual(
+    l.apps.filter((a) => a.installed && a.visible),
+  );
+});

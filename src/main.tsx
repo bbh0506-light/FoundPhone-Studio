@@ -33,6 +33,8 @@ import { getApp } from "./registry";
 import {
   makeItem,
   initialRuntime,
+  wallpaperClass,
+  wallpaperStyle,
   type Work,
   type Item,
   type Runtime,
@@ -270,7 +272,8 @@ function Studio() {
               {works.map((w) => (
                 <article className="work-card" key={w.id}>
                   <button
-                    className={`work-cover wallpaper-${w.phone.wallpaper}`}
+                    className={`work-cover ${wallpaperClass(w.phone.wallpaper)}`}
+                    style={wallpaperStyle(w.phone.wallpaper)}
                     onClick={() => {
                       store.select(w.id);
                       setPhoneKey((k) => k + 1);
@@ -505,7 +508,8 @@ function Studio() {
                     onClick={() => setModal("settings")}
                   >
                     <span
-                      className={`wallpaper-swatch wallpaper-${work.phone.wallpaper}`}
+                      className={`wallpaper-swatch ${wallpaperClass(work.phone.wallpaper)}`}
+                      style={wallpaperStyle(work.phone.wallpaper)}
                     />
                     <span>
                       壁纸与外观
