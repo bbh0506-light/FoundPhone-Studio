@@ -29,6 +29,7 @@ import type { SkinProps } from "../../AppSkins";
 import { Avatar, Media, VoiceBubble } from "../../skins/shared";
 import { useSkinState } from "../../skinState";
 import { makeItem, type Item } from "../../schema";
+import { useVoiceChat } from "../../voiceReply";
 import "./ui.css";
 import "./adapter.css";
 function grouped(items: Item[]) {
@@ -63,10 +64,17 @@ function Back({ onClick }: { onClick: () => void }) {
 }
 export function MymyKakao(p: SkinProps) {
   const [tab, setTab] = useSkinState<string>(p, "mymyTab", "聊天"),
-    [sent, setSent] = useSkinState<string[]>(p, "mymyKktSent", []),
+    [sent] = useSkinState<string[]>(p, "mymyKktSent", []),
     [draft, setDraft] = useState(""),
     [query, setQuery] = useState(""),
-    [menu, setMenu] = useState(false);
+    [menu, setMenu] = useState(false),
+    [translated, setTranslated] = useState<string[]>([]),
+    [enlarged, setEnlarged] = useState("");
+  const voice = useVoiceChat(p, "kakaoVoiceChat", p.virtualTime || "09:41");
+  const toggleTranslation = (id: string) =>
+    setTranslated((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread),
@@ -95,12 +103,85 @@ export function MymyKakao(p: SkinProps) {
           return [];
         }
       }),
+      ...voice.entries.flatMap((entry, index) => {
+        if (entry.type === "me")
+          return [
+            makeItem({
+              id: "voicechat-me-" + index,
+              title: p.thread,
+              body: entry.text,
+              time: entry.time,
+              sender: p.owner || "机主",
+              outgoing: true,
+              meta: {
+                local: "true",
+                unread: voice.entries
+                  .slice(index + 1)
+                  .some((e) => e.type !== "me")
+                  ? ""
+                  : "1",
+              },
+            }),
+          ];
+        const incoming = p.items.find((i) => !i.outgoing);
+        const sender = incoming?.sender || "너꺼";
+        const avatar = incoming?.avatar || "";
+        if (entry.type === "photo")
+          return [
+            makeItem({
+              id: "voicechat-caption-" + index,
+              title: p.thread,
+              body: entry.caption.korean,
+              time: entry.time,
+              sender,
+              avatar,
+              meta: { local: "true", translation: entry.caption.translation },
+            }),
+            makeItem({
+              id: "voicechat-photo-" + index,
+              title: entry.photo.label,
+              body: "",
+              time: entry.time,
+              sender,
+              avatar,
+              kind: "image",
+              media: entry.photo.src,
+              meta: { local: "true", photo: "true" },
+            }),
+          ];
+        return [
+          makeItem({
+            id: "voicechat-follow-" + index,
+            title: p.thread,
+            body: entry.entry.follow,
+            time: entry.time,
+            sender,
+            avatar,
+            meta: { local: "true", translation: entry.entry.followTranslation },
+          }),
+          makeItem({
+            id: "voicechat-voice-" + index + "-" + entry.entry.id,
+            title: p.thread,
+            body: entry.entry.korean,
+            time: entry.time,
+            sender,
+            avatar,
+            kind: "audio",
+            media: entry.entry.audio,
+            meta: {
+              local: "true",
+              duration: entry.entry.duration,
+              translation: entry.entry.translation,
+            },
+          }),
+        ];
+      }),
     ],
     scroll = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = scroll.current;
     if (node) node.scrollTop = node.scrollHeight;
-  }, [p.thread, messages.length]);
+  }, [p.thread, messages.length, voice.typing]);
   return (
     <div className="mymy-ui mymy-kakao" data-mymy="kakao">
       {p.thread ? (
@@ -148,9 +229,19 @@ export function MymyKakao(p: SkinProps) {
                   ) : (
                     <button
                       className={"kzbub" + (m.media ? " kzimg" : "")}
-                      onClick={() => m.meta.local !== "true" && read(p, m)}
+                      onClick={() => {
+                        if (m.meta.photo === "true") setEnlarged(m.media);
+                        if (m.meta.translation) toggleTranslation(m.id);
+                        if (m.meta.local !== "true") read(p, m);
+                      }}
                     >
-                      {m.media ? <Media item={m} /> : m.body}
+                      {m.media ? (
+                        <Media item={m} />
+                      ) : translated.includes(m.id) && m.meta.translation ? (
+                        m.meta.translation
+                      ) : (
+                        m.body
+                      )}
                     </button>
                   )}
                   {!m.outgoing && run.last && (
@@ -159,6 +250,11 @@ export function MymyKakao(p: SkinProps) {
                 </div>
               );
             })}
+            {voice.typing && (
+              <div className="kzm kzot first">
+                <div className="kzbub voice-typing">녹음중...</div>
+              </div>
+            )}
             {!messages.length && <Blank />}
           </div>
           <form
@@ -166,14 +262,7 @@ export function MymyKakao(p: SkinProps) {
             onSubmit={(e) => {
               e.preventDefault();
               if (draft.trim()) {
-                setSent([
-                  ...sent,
-                  JSON.stringify([
-                    p.thread,
-                    draft.trim(),
-                    p.virtualTime || "09:41",
-                  ]),
-                ]);
+                voice.send(draft);
                 setDraft("");
               }
             }}
@@ -201,6 +290,16 @@ export function MymyKakao(p: SkinProps) {
               ↑
             </button>
           </form>
+          {enlarged && (
+            <div
+              className="photo-lightbox"
+              role="button"
+              aria-label="关闭大图"
+              onClick={() => setEnlarged("")}
+            >
+              <img src={enlarged} alt="" />
+            </div>
+          )}
           {menu && (
             <div className="mymy-local-menu">
               <strong>{p.thread}</strong>

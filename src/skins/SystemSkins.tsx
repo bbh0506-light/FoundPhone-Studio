@@ -4,6 +4,7 @@ import { useSkinState } from "../skinState";
 import {
   Calendar,
   Camera,
+  Clapperboard,
   CheckCircle,
   ChevronLeft,
   ChevronRight,
@@ -218,9 +219,11 @@ export function PhotosSkin(p: Props) {
                 <button
                   aria-label={`查看${i.title}`}
                   key={i.id}
+                  className={tab === "视频" ? "photo-video-cell" : ""}
                   onClick={() => p.onItem(i)}
                 >
                   <Media item={i} />
+                  {tab === "视频" && <span className="photo-video-badge">▶ 0:12</span>}
                   {i.favorite && <Heart size={12} fill="white" />}
                 </button>
               ))}
@@ -231,13 +234,13 @@ export function PhotosSkin(p: Props) {
         <Empty items={list} />
       </div>
       <Tabs
-        tabs={["图库", "相簿", "收藏"]}
+        tabs={["图库", "相簿", "视频", "收藏"]}
         value={tab}
         set={(t) => {
           setTab(t);
           setAlbum("");
         }}
-        icons={[<Image />, <Folder />, <Heart />]}
+        icons={[<Image />, <Folder />, <Clapperboard />, <Heart />]}
       />
     </div>
   );

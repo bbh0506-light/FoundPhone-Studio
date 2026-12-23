@@ -143,6 +143,9 @@ function PhoneRuntime({
   const [recent, setRecent] = useState<string[]>([]);
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
+  const [openedApps, setOpenedApps] = useState<string[]>([]);
+  const appRef = useRef("");
+  appRef.current = app;
   const noticesSeen = useRef(0);
   const [contextApp, setContextApp] = useState("");
   const [deviceScale, setDeviceScale] = useState(0.84);
@@ -269,6 +272,7 @@ function PhoneRuntime({
   };
   const open = (id: string) => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
+    setOpenedApps((v) => (v.includes(id) ? v : [...v, id]));
     setApp(id);
     setKeyboard(false);
     setRecent((v) => [id, ...v.filter((a) => a !== id)].slice(0, 8));
@@ -304,6 +308,21 @@ function PhoneRuntime({
     }
     noticesSeen.current = count;
   }, [s.notifications.length, locked, work.phone.notifications]);
+  useEffect(() => {
+    if (creator || locked || !ready) return;
+    const timers = [
+      setTimeout(() => {
+        if (appRef.current !== "kakao")
+          setBanner("KakaoTalk：너꺼 · 자기야 이거 봐봐!!ㅎㅎ");
+      }, 9000),
+      setTimeout(() => {
+        if (appRef.current !== "fromm")
+          setBanner("fromm：너꺼 · 오늘 무대 사진이야❤️");
+      }, 45000),
+      setTimeout(() => setBanner(""), 50000),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [creator, locked, ready]);
   const dismissNotice = (index: number) =>
     update({
       ...runtimeRef.current,
@@ -497,15 +516,22 @@ function PhoneRuntime({
                 search={() => setPanel("search")}
                 time={displayTime}
                 icon={(a, small) => (
-                  <AppIcon
-                    key={a.id}
-                    id={a.id}
-                    name={small ? undefined : a.name}
-                    small={small}
-                    custom={a.icon}
-                    date={s.date || work.phone.date}
-                    time={s.time}
-                  />
+                  <span key={a.id} className="app-badge-wrap">
+                    <AppIcon
+                      id={a.id}
+                      name={small ? undefined : a.name}
+                      small={small}
+                      custom={a.icon}
+                      date={s.date || work.phone.date}
+                      time={s.time}
+                    />
+                    {(a.id === "kakao" || a.id === "fromm") &&
+                      !openedApps.includes(a.id) && (
+                        <span className="app-badge" aria-label="1条未读">
+                          1
+                        </span>
+                      )}
+                  </span>
                 )}
                 clearApp={(id) =>
                   update({
@@ -685,8 +711,11 @@ function PhoneRuntime({
             <button
               className="device-banner"
               onClick={() => {
+                const target = notificationContent(banner, work.apps).appId;
                 setBanner("");
-                setPanel("notification");
+                if (work.apps.some((a) => a.id === target && a.installed))
+                  open(target);
+                else setPanel("notification");
               }}
             >
               <AppIcon

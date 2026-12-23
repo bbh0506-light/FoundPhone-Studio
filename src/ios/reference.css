@@ -761,3 +761,20 @@
   color: white;
   text-shadow: 0 1px 4px #0009;
 }
+
+/* --- real-phone polish: badges, banner, transitions, feedback --- */
+.app-badge-wrap{position:relative;display:inline-flex}
+.app-badge{position:absolute;top:-4px;right:-6px;z-index:3;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#ff3b30;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.ios18 .device-banner{animation:banner-drop .38s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes banner-drop{from{transform:translateY(-130%);opacity:.3}to{transform:none;opacity:1}}
+.ios18 .app-screen{animation:app-open .3s cubic-bezier(.25,.9,.3,1)}
+@keyframes app-open{from{transform:scale(.92);opacity:.35;border-radius:38px}to{transform:none;opacity:1}}
+.ios18 .phone-screen button{transition:transform .12s ease,opacity .12s ease}
+.ios18 .phone-screen button:active{transform:scale(.95);opacity:.78}
+.ios18 .phone-screen[data-app="douyin"] .status-bar,
+.ios18 .phone-screen[data-app="instagram"] .status-bar,
+.ios18 .phone-screen[data-app="threads"] .status-bar,
+.ios18 .phone-screen[data-app="twitter"] .status-bar{color:#fff}
+.ios18 .phone-screen[data-app="redbook"] .status-bar,
+.ios18 .phone-screen[data-app="fromm"] .status-bar,
+.ios18 .phone-screen[data-app="kakao"] .status-bar{color:#111}

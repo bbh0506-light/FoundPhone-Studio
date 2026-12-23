@@ -16,8 +16,9 @@ import {
   Smile,
   Users,
 } from "lucide-react";
-import { useState } from "react";
-import type { Item } from "../schema";
+import { useEffect, useRef, useState } from "react";
+import { makeItem, type Item } from "../schema";
+import { useVoiceChat } from "../voiceReply";
 import { useSkinState } from "../skinState";
 import {
   Add,
@@ -520,14 +521,24 @@ function frommDate(time: string) {
 }
 export function FrommSkin(p: Props) {
   const [draft, setDraft] = useState("");
-  const [sent, setSent] = useSkinState<string[]>(p, "sentMessages", []);
+  const [sent] = useSkinState<string[]>(p, "sentMessages", []);
   const [vote, setVote] = useSkinState<string>(p, "pollVote", "");
-  const remaining = Math.max(0, 4 - sent.length);
+  const [translated, setTranslated] = useState<string[]>([]);
+  const [enlarged, setEnlarged] = useState("");
+  const voice = useVoiceChat(p, "frommVoiceChat", p.virtualTime || "09:41");
+  const scroll = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = scroll.current;
+    if (node) node.scrollTop = node.scrollHeight;
+  }, [voice.entries.length, voice.typing]);
+  const toggleTranslation = (id: string) =>
+    setTranslated((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
   const title = p.items.find((i) => !i.outgoing)?.sender || "너꺼";
   const send = () => {
-    const text = draft.trim();
-    if (!text || remaining === 0) return;
-    setSent([...sent, text]);
+    if (!draft.trim()) return;
+    voice.send(draft);
     setDraft("");
   };
   let lastDate = "";
@@ -547,7 +558,7 @@ export function FrommSkin(p: Props) {
           </button>
         </div>
       </header>
-      <div className="fromm-scroll">
+      <div className="fromm-scroll" ref={scroll}>
         {p.items.map((i) => {
           const date = frommDate(i.time);
           const capsule = date && date !== lastDate ? date : "";
@@ -580,11 +591,15 @@ export function FrommSkin(p: Props) {
                         ) : (
                         <button
                           className="fromm-bubble incoming-bubble"
-                          onClick={() =>
-                            p.creator ? p.onItem(i) : p.onRead(i.id)
-                          }
+                          onClick={() => {
+                            if (i.meta.translation) toggleTranslation(i.id);
+                            if (p.creator) p.onItem(i);
+                            else p.onRead(i.id);
+                          }}
                         >
-                          {i.body}
+                          {translated.includes(i.id) && i.meta.translation
+                            ? i.meta.translation
+                            : i.body}
                           {poll.length > 0 && (
                             <span className="fromm-poll">
                               {poll.map((option) => (
@@ -610,9 +625,16 @@ export function FrommSkin(p: Props) {
                           )}
                         </button>
                         )}
-                        <span className="fromm-translate" aria-hidden="true">
+                        <button
+                          type="button"
+                          className="fromm-translate"
+                          aria-label="翻译"
+                          onClick={() =>
+                            i.meta.translation && toggleTranslation(i.id)
+                          }
+                        >
                           <Languages size={13} />
-                        </span>
+                        </button>
                         <time>{frommClock(i.time)}</time>
                       </div>
                     </div>
@@ -639,8 +661,138 @@ export function FrommSkin(p: Props) {
             <div className="fromm-bubble outgoing-bubble">{text}</div>
           </div>
         ))}
+        {voice.entries.map((entry, n) => {
+          if (entry.type === "me")
+            return (
+              <div className="fromm-row outgoing" key={`voicechat-${n}`}>
+                <time>{frommClock(entry.time)}</time>
+                <div className="fromm-bubble outgoing-bubble">{entry.text}</div>
+              </div>
+            );
+          const incoming = p.items.find((i) => !i.outgoing);
+          if (entry.type === "photo") {
+            const captionId = `voicechat-caption-${n}`;
+            return (
+              <div key={`voicechat-${n}`}>
+                <div className="fromm-row incoming">
+                  <span className="fromm-avatar" aria-hidden="true">
+                    {incoming?.avatar?.startsWith("data:image/") ? (
+                      <img src={incoming.avatar} alt="" />
+                    ) : (
+                      "너"
+                    )}
+                  </span>
+                  <div className="fromm-incoming-main">
+                    <small className="fromm-name">{title}</small>
+                    <div className="fromm-bubble-line">
+                      <button
+                        className="fromm-bubble incoming-bubble"
+                        onClick={() => toggleTranslation(captionId)}
+                      >
+                        {translated.includes(captionId)
+                          ? entry.caption.translation
+                          : entry.caption.korean}
+                      </button>
+                      <button
+                        type="button"
+                        className="fromm-translate"
+                        aria-label="翻译"
+                        onClick={() => toggleTranslation(captionId)}
+                      >
+                        <Languages size={13} />
+                      </button>
+                      <time>{frommClock(entry.time)}</time>
+                    </div>
+                    <div className="fromm-bubble-line">
+                      <button
+                        className="chat-photo"
+                        aria-label="查看照片"
+                        onClick={() => setEnlarged(entry.photo.src)}
+                      >
+                        <img src={entry.photo.src} alt={entry.photo.label} />
+                      </button>
+                      <time>{frommClock(entry.time)}</time>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+          const followId = `voicechat-follow-${n}`;
+          const voiceItem = makeItem({
+            id: `voicechat-voice-${n}-${entry.entry.id}`,
+            title,
+            body: entry.entry.korean,
+            time: entry.time,
+            sender: title,
+            kind: "audio",
+            media: entry.entry.audio,
+            meta: {
+              duration: entry.entry.duration,
+              translation: entry.entry.translation,
+            },
+          });
+          return (
+            <div key={`voicechat-${n}`}>
+              <div className="fromm-row incoming">
+                <span className="fromm-avatar" aria-hidden="true">
+                  {incoming?.avatar?.startsWith("data:image/") ? (
+                    <img src={incoming.avatar} alt="" />
+                  ) : (
+                    "너"
+                  )}
+                </span>
+                <div className="fromm-incoming-main">
+                  <small className="fromm-name">{title}</small>
+                  <div className="fromm-bubble-line">
+                    <button
+                      className="fromm-bubble incoming-bubble"
+                      onClick={() => toggleTranslation(followId)}
+                    >
+                      {translated.includes(followId)
+                        ? entry.entry.followTranslation
+                        : entry.entry.follow}
+                    </button>
+                    <button
+                      type="button"
+                      className="fromm-translate"
+                      aria-label="翻译"
+                      onClick={() => toggleTranslation(followId)}
+                    >
+                      <Languages size={13} />
+                    </button>
+                    <time>{frommClock(entry.time)}</time>
+                  </div>
+                  <div className="fromm-bubble-line">
+                    <div className="fromm-bubble incoming-bubble">
+                      <VoiceBubble item={voiceItem} />
+                    </div>
+                    <time>{frommClock(entry.time)}</time>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+        {voice.typing && (
+          <div className="fromm-row incoming">
+            <div className="fromm-bubble incoming-bubble voice-typing">
+              녹음중...
+            </div>
+          </div>
+        )}
         <Empty items={p.items} />
       </div>
+      {enlarged && (
+        <div
+          className="photo-lightbox"
+          role="button"
+          aria-label="关闭大图"
+          onClick={() => setEnlarged("")}
+        >
+          <img src={enlarged} alt="" />
+        </div>
+      )}
       <form
         className="fromm-composer"
         onSubmit={(e) => {
@@ -651,11 +803,10 @@ export function FrommSkin(p: Props) {
         <input
           aria-label="发送消息"
           value={draft}
-          disabled={remaining === 0}
-          placeholder={`还能发送 ${remaining} 条`}
+          placeholder="发消息给他"
           onChange={(e) => setDraft(e.target.value)}
         />
-        {draft.trim() && remaining > 0 ? (
+        {draft.trim() ? (
           <button type="submit" aria-label="发送" className="fromm-send">
             <Send size={18} />
           </button>
