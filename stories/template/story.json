@@ -1,19 +1,28 @@
 {
   "scriptVersion": 1,
-  "id": "ui-test-phone-v2",
-  "title": "捡手机",
-  "description": "仅用于界面测试，不含剧情",
-  "revision": 2,
+  "id": "oppa-small-phone",
+  "title": "哥哥小手机",
+  "description": "너꺼的 KakaoTalk 小手机",
+  "revision": 3,
   "phone": {
-    "owner": "机主",
-    "date": "2026-10-25",
-    "time": "09:41",
-    "battery": 94,
+    "owner": "宝贝",
+    "date": "2026-12-23",
+    "time": "11:16",
+    "battery": 55,
     "network": "5G",
     "wallpaper": "apple-wwdc26"
   },
   "installedApps": [
     "appstore",
+    {
+      "id": "kakao",
+      "name": "KakaoTalk",
+      "installed": true,
+      "visible": true,
+      "dock": true,
+      "folder": "",
+      "icon": ""
+    },
     {
       "id": "wechat",
       "name": "微信",
@@ -33,7 +42,15 @@
       "icon": ""
     },
     "phone",
-    "messages",
+    {
+      "id": "messages",
+      "name": "信息",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
     "contacts",
     "photos",
     {
@@ -84,616 +101,1085 @@
     "spotify",
     "netflix",
     "pinterest",
-    "threads",
-    "kakao"
+    "threads"
   ],
   "contacts": [
     {
-      "id": "test-contact",
-      "name": "测试联系人",
+      "id": "oppa",
+      "name": "너꺼",
       "phone": "",
-      "bio": "这是一条测试内容。"
+      "bio": "자기야의 오빠"
     }
   ],
   "chats": [
     {
-      "id": "test-chat-messages",
-      "app": "messages",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-messages",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-wechat",
-      "app": "wechat",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-wechat",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-qq",
-      "app": "qq",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-qq",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-whatsapp",
-      "app": "whatsapp",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-whatsapp",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-telegram",
-      "app": "telegram",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-telegram",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-discord",
-      "app": "discord",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-discord",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-line",
-      "app": "line",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-line",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-messenger",
-      "app": "messenger",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-messenger",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-kakao",
+      "id": "kakao-oppa",
       "app": "kakao",
-      "title": "测试会话",
+      "title": "너꺼",
       "participants": [
         "owner",
-        "test-contact"
+        "oppa"
       ],
       "messages": [
         {
-          "id": "test-message-kakao",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
+          "id": "kakao-01",
+          "body": "자기야!!",
+          "senderId": "oppa",
+          "time": "10:53"
         },
         {
-          "id": "test-reply-kakao",
-          "body": "这是一条测试回复。",
-          "senderId": "owner"
+          "id": "kakao-02",
+          "body": "일어났어?",
+          "senderId": "oppa",
+          "time": "10:53"
+        },
+        {
+          "id": "kakao-03",
+          "body": "나랑 놀자!!",
+          "senderId": "oppa",
+          "time": "10:54"
+        },
+        {
+          "id": "kakao-04",
+          "body": "할 것도 없는데!!",
+          "senderId": "oppa",
+          "time": "10:54"
+        },
+        {
+          "id": "kakao-05",
+          "body": "약속있나?…",
+          "senderId": "oppa",
+          "time": "10:55"
+        },
+        {
+          "id": "kakao-06",
+          "body": "오빠 목소리 너무 좋아",
+          "senderId": "owner",
+          "time": "10:56"
+        },
+        {
+          "id": "kakao-07",
+          "body": "진짜?",
+          "senderId": "oppa",
+          "time": "10:56"
+        },
+        {
+          "id": "kakao-08",
+          "body": "그럼 매일 들어야지 ㅎㅎ",
+          "senderId": "oppa",
+          "time": "10:56"
+        },
+        {
+          "id": "kakao-09",
+          "body": "귀 가까이 대봐",
+          "senderId": "oppa",
+          "time": "10:57"
+        },
+        {
+          "id": "kakao-10",
+          "body": "부끄러워…",
+          "senderId": "owner",
+          "time": "10:57"
+        },
+        {
+          "id": "kakao-11",
+          "body": "얼굴 빨개졌지",
+          "senderId": "oppa",
+          "time": "10:57"
+        },
+        {
+          "id": "kakao-12",
+          "body": "다 보여",
+          "senderId": "oppa",
+          "time": "10:58"
+        },
+        {
+          "id": "kakao-13",
+          "body": "숨지 마",
+          "senderId": "oppa",
+          "time": "10:58"
+        },
+        {
+          "id": "kakao-14",
+          "body": "우리 게임하자",
+          "senderId": "owner",
+          "time": "10:59"
+        },
+        {
+          "id": "kakao-15",
+          "body": "좋아",
+          "senderId": "oppa",
+          "time": "10:59"
+        },
+        {
+          "id": "kakao-16",
+          "body": "진실 아니면 도전",
+          "senderId": "oppa",
+          "time": "10:59"
+        },
+        {
+          "id": "kakao-17",
+          "body": "도전",
+          "senderId": "owner",
+          "time": "11:00"
+        },
+        {
+          "id": "kakao-18",
+          "body": "애교 여덟 개 해줘",
+          "senderId": "oppa",
+          "time": "11:00"
+        },
+        {
+          "id": "kakao-19",
+          "body": "오빠가 해",
+          "senderId": "owner",
+          "time": "11:00"
+        },
+        {
+          "id": "kakao-20",
+          "body": "보고 싶었어",
+          "senderId": "oppa",
+          "time": "11:01"
+        },
+        {
+          "id": "kakao-21",
+          "body": "안아줘",
+          "senderId": "oppa",
+          "time": "11:01"
+        },
+        {
+          "id": "kakao-22",
+          "body": "뽀뽀해줘",
+          "senderId": "oppa",
+          "time": "11:01"
+        },
+        {
+          "id": "kakao-23",
+          "body": "나만 봐줘",
+          "senderId": "oppa",
+          "time": "11:01"
+        },
+        {
+          "id": "kakao-24",
+          "body": "오늘도 같이 있어줘",
+          "senderId": "oppa",
+          "time": "11:01"
+        },
+        {
+          "id": "kakao-25",
+          "body": "손잡아줘",
+          "senderId": "oppa",
+          "time": "11:01"
+        },
+        {
+          "id": "kakao-26",
+          "body": "칭찬해줘",
+          "senderId": "oppa",
+          "time": "11:01"
+        },
+        {
+          "id": "kakao-27",
+          "body": "사랑한다고 말해줘",
+          "senderId": "oppa",
+          "time": "11:01"
+        },
+        {
+          "id": "kakao-28",
+          "body": "강아지 착해",
+          "senderId": "owner",
+          "time": "11:02"
+        },
+        {
+          "id": "kakao-29",
+          "body": "멍",
+          "senderId": "oppa",
+          "time": "11:02"
+        },
+        {
+          "id": "kakao-30",
+          "body": "착한 강아지 여기 있어",
+          "senderId": "oppa",
+          "time": "11:02"
+        },
+        {
+          "id": "kakao-31",
+          "body": "머리 쓰다듬어줘",
+          "senderId": "oppa",
+          "time": "11:02"
+        },
+        {
+          "id": "kakao-32",
+          "body": "오늘 배 너무 아파",
+          "senderId": "owner",
+          "time": "11:03"
+        },
+        {
+          "id": "kakao-33",
+          "body": "많이 아파?",
+          "senderId": "oppa",
+          "time": "11:03"
+        },
+        {
+          "id": "kakao-34",
+          "body": "일단 누워 있어",
+          "senderId": "oppa",
+          "time": "11:03"
+        },
+        {
+          "id": "kakao-35",
+          "body": "따뜻하게 하고",
+          "senderId": "oppa",
+          "time": "11:04"
+        },
+        {
+          "id": "kakao-36",
+          "body": "물도 조금 마셔",
+          "senderId": "oppa",
+          "time": "11:04"
+        },
+        {
+          "id": "kakao-37",
+          "body": "오늘은 무리하지 마",
+          "senderId": "oppa",
+          "time": "11:04"
+        },
+        {
+          "id": "kakao-38",
+          "body": "내가 옆에 있을게",
+          "senderId": "oppa",
+          "time": "11:05"
+        },
+        {
+          "id": "kakao-39",
+          "body": "전화해줘",
+          "senderId": "owner",
+          "time": "11:06"
+        },
+        {
+          "id": "kakao-40",
+          "body": "여보세요",
+          "senderId": "oppa",
+          "time": "11:06"
+        },
+        {
+          "id": "kakao-41",
+          "body": "응 나야",
+          "senderId": "oppa",
+          "time": "11:06"
+        },
+        {
+          "id": "kakao-42",
+          "body": "말 안 해도 돼",
+          "senderId": "oppa",
+          "time": "11:07"
+        },
+        {
+          "id": "kakao-43",
+          "body": "그냥 켜놓고 있어",
+          "senderId": "oppa",
+          "time": "11:07"
+        },
+        {
+          "id": "kakao-44",
+          "body": "자기야",
+          "senderId": "oppa",
+          "time": "11:16"
+        },
+        {
+          "id": "kakao-45",
+          "body": "지금 뭐해?",
+          "senderId": "oppa",
+          "time": "11:16"
+        },
+        {
+          "id": "kakao-46",
+          "body": "심심해 나",
+          "senderId": "oppa",
+          "time": "11:16"
+        },
+        {
+          "id": "kakao-47",
+          "body": "나랑 놀자!!",
+          "senderId": "oppa",
+          "time": "11:16"
         }
       ]
     }
   ],
   "content": {
-    "phone": [
-      {
-        "id": "test-item-phone",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "contacts": [
-      {
-        "id": "test-item-contacts",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "photos": [
-      {
-        "id": "test-item-photos",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "camera": [
-      {
-        "id": "test-item-camera",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "safari": [
-      {
-        "id": "test-item-safari",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
     "notes": [
       {
-        "id": "test-item-notes",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
+        "id": "note-oppa",
+        "title": "너꺼",
+        "body": "자기야 아프면 바로 말해\n혼자 참지 마",
+        "sender": "너꺼",
         "kind": "text",
         "meta": {}
       }
     ],
     "calendar": [
       {
-        "id": "test-item-calendar",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
+        "id": "calendar-oppa",
+        "title": "오빠랑 놀기",
+        "body": "약속 없으면 나랑 놀자!!",
+        "sender": "너꺼",
         "kind": "text",
         "meta": {}
       }
     ],
-    "mail": [
+    "phone": [
       {
-        "id": "test-item-mail",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
+        "id": "phone-oppa",
+        "title": "너꺼",
+        "body": "자기야 전화 기다릴게",
+        "sender": "너꺼",
         "kind": "text",
         "meta": {}
       }
     ],
-    "clock": [
+    "contacts": [
       {
-        "id": "test-item-clock",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
+        "id": "contact-oppa",
+        "title": "너꺼",
+        "body": "자기야의 오빠",
+        "sender": "너꺼",
         "kind": "text",
         "meta": {}
-      }
-    ],
-    "reminders": [
-      {
-        "id": "test-item-reminders",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "files": [
-      {
-        "id": "test-item-files",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "music": [
-      {
-        "id": "test-item-music",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "maps": [
-      {
-        "id": "test-item-maps",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "weather": [
-      {
-        "id": "test-item-weather",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "wallet": [
-      {
-        "id": "test-item-wallet",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "health": [
-      {
-        "id": "test-item-health",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "find": [
-      {
-        "id": "test-item-find",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "calculator": [
-      {
-        "id": "test-item-calculator",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "settings": [
-      {
-        "id": "test-item-settings",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "weibo": [
-      {
-        "id": "test-item-weibo",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "redbook": [
-      {
-        "id": "test-item-redbook",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "douyin": [
-      {
-        "id": "test-item-douyin",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "bilibili": [
-      {
-        "id": "test-item-bilibili",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "alipay": [
-      {
-        "id": "test-item-alipay",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "taobao": [
-      {
-        "id": "test-item-taobao",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "netease": [
-      {
-        "id": "test-item-netease",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "delivery": [
-      {
-        "id": "test-item-delivery",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "forum": [
-      {
-        "id": "test-item-forum",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "instagram": [
-      {
-        "id": "test-item-instagram",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "tiktok": [
-      {
-        "id": "test-item-tiktok",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "twitter": [
-      {
-        "id": "test-item-twitter",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "youtube": [
-      {
-        "id": "test-item-youtube",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "snapchat": [
-      {
-        "id": "test-item-snapchat",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "facebook": [
-      {
-        "id": "test-item-facebook",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "reddit": [
-      {
-        "id": "test-item-reddit",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "spotify": [
-      {
-        "id": "test-item-spotify",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "netflix": [
-      {
-        "id": "test-item-netflix",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "pinterest": [
-      {
-        "id": "test-item-pinterest",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "threads": [
-      {
-        "id": "test-item-threads",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      },
-      {
-        "id": "test-threads-message-1",
-        "title": "测试会话1",
-        "body": "这是一条测试消息。",
-        "sender": "测试联系人1",
-        "folder": "私信"
-      },
-      {
-        "id": "test-threads-activity-1",
-        "title": "测试动态1",
-        "body": "这是一条测试回复动态。",
-        "sender": "测试用户1",
-        "meta": {
-          "activityType": "reply"
-        }
-      },
-      {
-        "id": "test-threads-message-2",
-        "title": "测试会话2",
-        "body": "这是一条测试消息。",
-        "sender": "测试联系人2",
-        "folder": "私信"
-      },
-      {
-        "id": "test-threads-activity-2",
-        "title": "测试动态2",
-        "body": "这是一条测试回复动态。",
-        "sender": "测试用户2",
-        "meta": {
-          "activityType": "reply"
-        }
-      },
-      {
-        "id": "test-threads-message-3",
-        "title": "测试会话3",
-        "body": "这是一条测试消息。",
-        "sender": "测试联系人3",
-        "folder": "私信"
-      },
-      {
-        "id": "test-threads-activity-3",
-        "title": "测试动态3",
-        "body": "这是一条测试回复动态。",
-        "sender": "测试用户3",
-        "meta": {
-          "activityType": "reply"
-        }
       }
     ],
     "appstore": [
       {
-        "id": "test-appstore",
-        "title": "测试内容",
-        "body": "这是一条测试内容。"
+        "id": "appstore-oppa",
+        "title": "KakaoTalk",
+        "body": "자기야랑 얘기하는 곳",
+        "sender": "너꺼",
+        "kind": "text",
+        "meta": {}
       }
     ]
   },
-  "variables": {},
-  "events": [],
-  "tests": []
+  "variables": {
+    "mood": "clingy",
+    "painCare": false
+  },
+  "events": [
+    {
+      "id": "welcome",
+      "label": "开始",
+      "type": "start",
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk 너꺼 자기야!!"
+        }
+      ]
+    },
+    {
+      "id": "read-invite",
+      "label": "读到邀约",
+      "type": "event",
+      "event": "read",
+      "target": "kakao-47",
+      "next": [
+        "reply-choice"
+      ]
+    },
+    {
+      "id": "reply-choice",
+      "label": "怎么回他",
+      "type": "choice",
+      "next": [
+        "reply-pain",
+        "reply-play",
+        "reply-game"
+      ]
+    },
+    {
+      "id": "reply-pain",
+      "label": "배 아파…",
+      "type": "event",
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 어디 아파?"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 누워 있어"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 내가 옆에 있을게"
+        },
+        {
+          "type": "variable",
+          "key": "painCare",
+          "value": true
+        }
+      ],
+      "next": [
+        "next-choice"
+      ]
+    },
+    {
+      "id": "reply-play",
+      "label": "나랑 놀자!!",
+      "type": "event",
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 진짜??"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 나 신나 ㅎㅎ"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 뭐하고 놀까"
+        }
+      ],
+      "next": [
+        "next-choice"
+      ]
+    },
+    {
+      "id": "reply-game",
+      "label": "진실게임 하자",
+      "type": "event",
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 좋아"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 거짓말하면 안 돼"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 내가 먼저 물을게"
+        }
+      ],
+      "next": [
+        "next-choice"
+      ]
+    },
+    {
+      "id": "next-choice",
+      "label": "接下来呢",
+      "type": "choice",
+      "next": [
+        "ask-call",
+        "ask-aegyo",
+        "ask-puppy"
+      ]
+    },
+    {
+      "id": "ask-call",
+      "label": "전화해줘",
+      "type": "event",
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 알겠어"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 바로 걸게"
+        }
+      ],
+      "next": [
+        "call-delay"
+      ]
+    },
+    {
+      "id": "ask-aegyo",
+      "label": "애교 보여줘",
+      "type": "event",
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 안아줘"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 뽀뽀해줘"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 칭찬해줘"
+        }
+      ],
+      "next": [
+        "call-delay"
+      ]
+    },
+    {
+      "id": "ask-puppy",
+      "label": "강아지처럼 해줘",
+      "type": "event",
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 멍"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 착하지 나"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "너꺼 머리 쓰다듬어줘"
+        }
+      ],
+      "next": [
+        "call-delay"
+      ]
+    },
+    {
+      "id": "call-delay",
+      "label": "哥哥来电",
+      "type": "delay",
+      "delayMs": 1200,
+      "actions": [
+        {
+          "type": "call",
+          "key": "call-oppa",
+          "value": "너꺼"
+        }
+      ]
+    },
+    {
+      "id": "answered",
+      "label": "接听电话",
+      "type": "event",
+      "event": "callAnswered",
+      "target": "call-oppa",
+      "next": [
+        "final-choice"
+      ]
+    },
+    {
+      "id": "final-choice",
+      "label": "电话里说什么",
+      "type": "choice",
+      "next": [
+        "ending-sleep",
+        "ending-play"
+      ]
+    },
+    {
+      "id": "ending-sleep",
+      "label": "잘래…",
+      "type": "ending",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "검은 꿈 꿔 자기야"
+        }
+      ]
+    },
+    {
+      "id": "ending-play",
+      "label": "더 놀자!!",
+      "type": "ending",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "좋아 자기야 나랑 더 놀자"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "reply-pain-ask-call-ending-sleep",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-pain"
+        },
+        {
+          "choose": "ask-call"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-sleep"
+        }
+      ],
+      "ending": "검은 꿈 꿔 자기야"
+    },
+    {
+      "name": "reply-pain-ask-call-ending-play",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-pain"
+        },
+        {
+          "choose": "ask-call"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-play"
+        }
+      ],
+      "ending": "좋아 자기야 나랑 더 놀자"
+    },
+    {
+      "name": "reply-pain-ask-aegyo-ending-sleep",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-pain"
+        },
+        {
+          "choose": "ask-aegyo"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-sleep"
+        }
+      ],
+      "ending": "검은 꿈 꿔 자기야"
+    },
+    {
+      "name": "reply-pain-ask-aegyo-ending-play",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-pain"
+        },
+        {
+          "choose": "ask-aegyo"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-play"
+        }
+      ],
+      "ending": "좋아 자기야 나랑 더 놀자"
+    },
+    {
+      "name": "reply-pain-ask-puppy-ending-sleep",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-pain"
+        },
+        {
+          "choose": "ask-puppy"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-sleep"
+        }
+      ],
+      "ending": "검은 꿈 꿔 자기야"
+    },
+    {
+      "name": "reply-pain-ask-puppy-ending-play",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-pain"
+        },
+        {
+          "choose": "ask-puppy"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-play"
+        }
+      ],
+      "ending": "좋아 자기야 나랑 더 놀자"
+    },
+    {
+      "name": "reply-play-ask-call-ending-sleep",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-play"
+        },
+        {
+          "choose": "ask-call"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-sleep"
+        }
+      ],
+      "ending": "검은 꿈 꿔 자기야"
+    },
+    {
+      "name": "reply-play-ask-call-ending-play",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-play"
+        },
+        {
+          "choose": "ask-call"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-play"
+        }
+      ],
+      "ending": "좋아 자기야 나랑 더 놀자"
+    },
+    {
+      "name": "reply-play-ask-aegyo-ending-sleep",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-play"
+        },
+        {
+          "choose": "ask-aegyo"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-sleep"
+        }
+      ],
+      "ending": "검은 꿈 꿔 자기야"
+    },
+    {
+      "name": "reply-play-ask-aegyo-ending-play",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-play"
+        },
+        {
+          "choose": "ask-aegyo"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-play"
+        }
+      ],
+      "ending": "좋아 자기야 나랑 더 놀자"
+    },
+    {
+      "name": "reply-play-ask-puppy-ending-sleep",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-play"
+        },
+        {
+          "choose": "ask-puppy"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-sleep"
+        }
+      ],
+      "ending": "검은 꿈 꿔 자기야"
+    },
+    {
+      "name": "reply-play-ask-puppy-ending-play",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-play"
+        },
+        {
+          "choose": "ask-puppy"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-play"
+        }
+      ],
+      "ending": "좋아 자기야 나랑 더 놀자"
+    },
+    {
+      "name": "reply-game-ask-call-ending-sleep",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-game"
+        },
+        {
+          "choose": "ask-call"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-sleep"
+        }
+      ],
+      "ending": "검은 꿈 꿔 자기야"
+    },
+    {
+      "name": "reply-game-ask-call-ending-play",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-game"
+        },
+        {
+          "choose": "ask-call"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-play"
+        }
+      ],
+      "ending": "좋아 자기야 나랑 더 놀자"
+    },
+    {
+      "name": "reply-game-ask-aegyo-ending-sleep",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-game"
+        },
+        {
+          "choose": "ask-aegyo"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-sleep"
+        }
+      ],
+      "ending": "검은 꿈 꿔 자기야"
+    },
+    {
+      "name": "reply-game-ask-aegyo-ending-play",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-game"
+        },
+        {
+          "choose": "ask-aegyo"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-play"
+        }
+      ],
+      "ending": "좋아 자기야 나랑 더 놀자"
+    },
+    {
+      "name": "reply-game-ask-puppy-ending-sleep",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-game"
+        },
+        {
+          "choose": "ask-puppy"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-sleep"
+        }
+      ],
+      "ending": "검은 꿈 꿔 자기야"
+    },
+    {
+      "name": "reply-game-ask-puppy-ending-play",
+      "steps": [
+        {
+          "event": "read",
+          "target": "kakao-47"
+        },
+        {
+          "choose": "reply-game"
+        },
+        {
+          "choose": "ask-puppy"
+        },
+        {
+          "advanceMs": 1200
+        },
+        {
+          "event": "callAnswered",
+          "target": "call-oppa"
+        },
+        {
+          "choose": "ending-play"
+        }
+      ],
+      "ending": "좋아 자기야 나랑 더 놀자"
+    }
+  ]
 }
