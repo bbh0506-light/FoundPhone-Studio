@@ -58,11 +58,11 @@ function DrawnArtwork({ id, date }: { id: string; date?: string }) {
   if (id === "fromm")
     return (
       <svg className="app-artwork" viewBox="0 0 64 64" aria-label="fromm">
-        <rect width="64" height="64" fill="#f5e900" />
-        <g fill="#3a2b20">
-          <rect x="25" y="13" width="27" height="11" rx="5.5" />
-          <rect x="13" y="27" width="32" height="11" rx="5.5" />
-          <path d="M24 41h11v5.5A5.5 5.5 0 0 1 29.5 52h-5.5z" />
+        <rect width="64" height="64" fill="#f7e600" />
+        <g fill="#33241a">
+          <path d="M20 12h26a6 6 0 0 1 0 12H20z" />
+          <path d="M14 28h24v12H20a6 6 0 0 1-6-6z" />
+          <circle cx="26" cy="49" r="6" />
         </g>
       </svg>
     );

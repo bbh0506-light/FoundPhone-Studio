@@ -205,7 +205,7 @@ export function wallpaperClass(value: string) {
 export function wallpaperStyle(value: string) {
   return isPhotoWallpaper(value)
     ? {
-        backgroundImage: `url("${value}")`,
+        backgroundImage: `linear-gradient(rgba(0,0,0,0.22), rgba(0,0,0,0.22)), url("${value}")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }

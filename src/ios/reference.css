@@ -743,6 +743,14 @@
 }
 .ios18 .wallpaper-photo {
   background-color: #1a1a1e;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.ios18 .wallpaper-photo .home-screen {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 .ios18 .wallpaper-photo .wallpaper-orb {
   display: none;

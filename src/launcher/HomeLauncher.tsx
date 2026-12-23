@@ -14,7 +14,7 @@ import {
 import { motion } from "motion/react";
 import { AppDock } from "../vendor/ios-web/Launcher";
 import { category } from "../apps";
-import type { Work } from "../schema";
+import { wallpaperStyle, type Work } from "../schema";
 import {
   homeEntries,
   packHome,
@@ -524,6 +524,7 @@ export function HomeLauncher(p: Props) {
       className={
         "home-screen interactive-home " + (editing ? "home-editing" : "")
       }
+      style={wallpaperStyle(p.work.phone.wallpaper)}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       onPointerDownCapture={beginSwipe}
