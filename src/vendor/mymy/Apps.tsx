@@ -26,7 +26,7 @@ import {
   Compass,
 } from "lucide-react";
 import type { SkinProps } from "../../AppSkins";
-import { Avatar, Media } from "../../skins/shared";
+import { Avatar, Media, VoiceBubble } from "../../skins/shared";
 import { useSkinState } from "../../skinState";
 import { makeItem, type Item } from "../../schema";
 import "./ui.css";
@@ -141,12 +141,18 @@ export function MymyKakao(p: SkinProps) {
                       {m.time.slice(-5)}
                     </span>
                   )}
-                  <button
-                    className={"kzbub" + (m.media ? " kzimg" : "")}
-                    onClick={() => m.meta.local !== "true" && read(p, m)}
-                  >
-                    {m.media ? <Media item={m} /> : m.body}
-                  </button>
+                  {m.kind === "audio" ? (
+                    <div className="kzbub">
+                      <VoiceBubble item={m} />
+                    </div>
+                  ) : (
+                    <button
+                      className={"kzbub" + (m.media ? " kzimg" : "")}
+                      onClick={() => m.meta.local !== "true" && read(p, m)}
+                    >
+                      {m.media ? <Media item={m} /> : m.body}
+                    </button>
+                  )}
                   {!m.outgoing && run.last && (
                     <span className="kzt">{m.time.slice(-5)}</span>
                   )}

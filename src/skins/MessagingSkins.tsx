@@ -30,6 +30,7 @@ import {
   SearchBox,
   Tabs,
   useContent,
+  VoiceBubble,
   type Props,
 } from "./shared";
 function Bubbles({
@@ -572,6 +573,11 @@ export function FrommSkin(p: Props) {
                     <div className="fromm-incoming-main">
                       <small className="fromm-name">{i.sender}</small>
                       <div className="fromm-bubble-line">
+                        {i.kind === "audio" ? (
+                          <div className="fromm-bubble incoming-bubble">
+                            <VoiceBubble item={i} />
+                          </div>
+                        ) : (
                         <button
                           className="fromm-bubble incoming-bubble"
                           onClick={() =>
@@ -603,6 +609,7 @@ export function FrommSkin(p: Props) {
                             </span>
                           )}
                         </button>
+                        )}
                         <span className="fromm-translate" aria-hidden="true">
                           <Languages size={13} />
                         </span>

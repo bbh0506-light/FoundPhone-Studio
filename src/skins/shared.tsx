@@ -3,10 +3,12 @@ import {
   ChevronRight,
   FileText,
   LockKeyhole,
+  Pause,
+  Play,
   Plus,
   Search,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import type { SkinProps } from "../AppSkins";
 import { safeMedia, type Item } from "../schema";
 export type Props = SkinProps;
@@ -129,6 +131,65 @@ export function Media({
     <div className={`catalog-art ${className}`}>
       <span>{item.title}</span>
     </div>
+  );
+}
+export function VoiceBubble({ item }: { item: Item }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const src = safeMedia(item.media);
+  const duration = meta(item, "duration", "");
+  const translation = meta(item, "translation", "");
+  const bars = Array.from({ length: 18 }, (_, n) => {
+    const seed = item.id.charCodeAt(n % item.id.length) + n * 7;
+    return 5 + (seed % 13);
+  });
+  const toggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const el = audio.current;
+    if (!el) return;
+    if (el.paused) void el.play();
+    else el.pause();
+  };
+  return (
+    <span className="voice-bubble">
+      <span className="voice-main">
+        <button
+          type="button"
+          className="voice-play"
+          aria-label={playing ? "暂停语音" : "播放语音"}
+          onClick={toggle}
+        >
+          {playing ? <Pause size={15} /> : <Play size={15} />}
+        </button>
+        <span className="voice-wave" aria-hidden="true">
+          {bars.map((h, n) => (
+            <i
+              key={n}
+              style={{ height: h }}
+              className={progress > n / bars.length ? "on" : ""}
+            />
+          ))}
+        </span>
+        <small className="voice-duration">{duration}</small>
+      </span>
+      {translation && <small className="voice-translation">{translation}</small>}
+      <audio
+        ref={audio}
+        src={src}
+        preload="metadata"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => {
+          setPlaying(false);
+          setProgress(0);
+        }}
+        onTimeUpdate={(e) => {
+          const el = e.currentTarget;
+          if (el.duration) setProgress(el.currentTime / el.duration);
+        }}
+      />
+    </span>
   );
 }
 export function Row({

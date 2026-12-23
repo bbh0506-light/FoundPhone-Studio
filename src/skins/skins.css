@@ -4317,3 +4317,11 @@
   background: #f43f5e;
   color: #fff;
 }
+.voice-bubble{display:flex;flex-direction:column;gap:3px;min-width:168px}
+.voice-main{display:flex;align-items:center;gap:8px}
+.voice-play{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}
+.voice-wave{flex:1;display:flex;align-items:center;gap:2px;height:20px}
+.voice-wave i{flex:1;min-width:2px;border-radius:2px;background:currentColor;opacity:.28}
+.voice-wave i.on{opacity:.85}
+.voice-duration{flex:none;font-size:11px;opacity:.65}
+.voice-translation{font-size:11px;line-height:1.35;opacity:.62;text-align:left}
