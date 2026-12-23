@@ -1,19 +1,24 @@
 import { QQThread } from "./QQThread";
 import { NativeComposer } from "../DeviceSystem";
 import {
+  ArrowLeft,
   CheckCheck,
   Compass,
   Hash,
+  Languages,
+  Menu,
   MessageCircle,
   Mic,
   Phone,
   Plus,
+  Search,
   Send,
   Smile,
   Users,
 } from "lucide-react";
 import { useState } from "react";
 import type { Item } from "../schema";
+import { useSkinState } from "../skinState";
 import {
   Add,
   Avatar,
@@ -498,6 +503,159 @@ export function MessengerSkin(p: Props) {
           />
         </>
       )}
+    </div>
+  );
+}
+
+function frommClock(time: string) {
+  const m = time.match(/(\d{1,2}):(\d{2})\s*$/);
+  if (!m) return time;
+  const h = Number(m[1]);
+  return `${h >= 12 ? "PM" : "AM"} ${h % 12 || 12}:${m[2]}`;
+}
+function frommDate(time: string) {
+  const m = time.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[1]}年${Number(m[2])}月${Number(m[3])}日` : "";
+}
+export function FrommSkin(p: Props) {
+  const [draft, setDraft] = useState("");
+  const [sent, setSent] = useSkinState<string[]>(p, "sentMessages", []);
+  const [vote, setVote] = useSkinState<string>(p, "pollVote", "");
+  const remaining = Math.max(0, 4 - sent.length);
+  const title = p.items.find((i) => !i.outgoing)?.sender || "너꺼";
+  const send = () => {
+    const text = draft.trim();
+    if (!text || remaining === 0) return;
+    setSent([...sent, text]);
+    setDraft("");
+  };
+  let lastDate = "";
+  return (
+    <div className="catalog-skin fromm-ui">
+      <header className="fromm-nav">
+        <button aria-label="返回" onClick={p.onBack}>
+          <ArrowLeft size={22} />
+        </button>
+        <strong>{title}</strong>
+        <div className="fromm-nav-actions">
+          <button aria-label="搜索">
+            <Search size={21} />
+          </button>
+          <button aria-label="菜单">
+            <Menu size={21} />
+          </button>
+        </div>
+      </header>
+      <div className="fromm-scroll">
+        {p.items.map((i) => {
+          const date = frommDate(i.time);
+          const capsule = date && date !== lastDate ? date : "";
+          lastDate = date || lastDate;
+          const poll = String(i.meta?.poll ?? "")
+            .split("|")
+            .filter(Boolean);
+          return (
+            <div key={i.id}>
+              {capsule && <div className="fromm-date">{capsule}</div>}
+              <div
+                className={`fromm-row ${i.outgoing ? "outgoing" : "incoming"}`}
+              >
+                {!i.outgoing && (
+                  <>
+                    <span className="fromm-avatar" aria-hidden="true">
+                      {i.avatar?.startsWith("data:image/") ? (
+                        <img src={i.avatar} alt="" />
+                      ) : (
+                        "너"
+                      )}
+                    </span>
+                    <div className="fromm-incoming-main">
+                      <small className="fromm-name">{i.sender}</small>
+                      <div className="fromm-bubble-line">
+                        <button
+                          className="fromm-bubble incoming-bubble"
+                          onClick={() =>
+                            p.creator ? p.onItem(i) : p.onRead(i.id)
+                          }
+                        >
+                          {i.body}
+                          {poll.length > 0 && (
+                            <span className="fromm-poll">
+                              {poll.map((option) => (
+                                <span
+                                  key={option}
+                                  role="button"
+                                  tabIndex={0}
+                                  className={vote === option ? "voted" : ""}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setVote(option);
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === "Enter") setVote(option);
+                                  }}
+                                >
+                                  {option}
+                                  {vote === option ? " ✓" : ""}
+                                </span>
+                              ))}
+                              <small>{String(i.meta?.pollUntil ?? "")}</small>
+                            </span>
+                          )}
+                        </button>
+                        <span className="fromm-translate" aria-hidden="true">
+                          <Languages size={13} />
+                        </span>
+                        <time>{frommClock(i.time)}</time>
+                      </div>
+                    </div>
+                  </>
+                )}
+                {i.outgoing && (
+                  <>
+                    <time>{frommClock(i.time)}</time>
+                    <button
+                      className="fromm-bubble outgoing-bubble"
+                      onClick={() => (p.creator ? p.onItem(i) : p.onRead(i.id))}
+                    >
+                      {i.body}
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          );
+        })}
+        {sent.map((text, n) => (
+          <div className="fromm-row outgoing" key={`sent-${n}`}>
+            <time>{frommClock(p.virtualTime || "")}</time>
+            <div className="fromm-bubble outgoing-bubble">{text}</div>
+          </div>
+        ))}
+        <Empty items={p.items} />
+      </div>
+      <form
+        className="fromm-composer"
+        onSubmit={(e) => {
+          e.preventDefault();
+          send();
+        }}
+      >
+        <input
+          aria-label="发送消息"
+          value={draft}
+          disabled={remaining === 0}
+          placeholder={`还能发送 ${remaining} 条`}
+          onChange={(e) => setDraft(e.target.value)}
+        />
+        {draft.trim() && remaining > 0 ? (
+          <button type="submit" aria-label="发送" className="fromm-send">
+            <Send size={18} />
+          </button>
+        ) : (
+          <Smile size={24} aria-hidden="true" />
+        )}
+      </form>
     </div>
   );
 }

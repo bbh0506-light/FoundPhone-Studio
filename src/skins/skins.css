@@ -4130,3 +4130,190 @@
 .catalog-slot[hidden] {
   display: none;
 }
+
+/* fromm: white chat surface, grey incoming and pink outgoing bubbles. */
+.fromm-ui {
+  background: #fff;
+  color: #222;
+}
+.fromm-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #f0f0f2;
+  flex-shrink: 0;
+}
+.fromm-nav > button,
+.fromm-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #e7e7ea;
+  border-radius: 999px;
+  background: #fff;
+  color: #222;
+  padding: 7px 9px;
+}
+.fromm-nav-actions button {
+  border: 0;
+  background: none;
+  color: inherit;
+  display: flex;
+  padding: 2px 4px;
+}
+.fromm-nav strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.fromm-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 12px 18px;
+  scrollbar-width: thin;
+}
+.fromm-date {
+  width: fit-content;
+  margin: 16px auto;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #f4f4f7;
+  color: #8a8a92;
+  font-size: 11px;
+}
+.fromm-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  margin: 12px 0;
+}
+.fromm-row.outgoing {
+  justify-content: flex-end;
+}
+.fromm-row time {
+  color: #a7a7ae;
+  font-size: 10px;
+  white-space: nowrap;
+  padding-bottom: 3px;
+}
+.fromm-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #6b4a35, #2e211b);
+  color: #fff;
+  font-size: 14px;
+  align-self: flex-start;
+}
+.fromm-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.fromm-incoming-main {
+  min-width: 0;
+}
+.fromm-name {
+  display: block;
+  color: #9a9aa1;
+  font-size: 11px;
+  margin: 1px 0 4px 2px;
+}
+.fromm-bubble-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+.fromm-bubble {
+  border: 0;
+  max-width: 230px;
+  padding: 10px 13px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.incoming-bubble {
+  background: #f2f2f5;
+  color: #222;
+  border-radius: 4px 18px 18px 18px;
+}
+.outgoing-bubble {
+  background: #f43f5e;
+  color: #fff;
+  border-radius: 18px 4px 18px 18px;
+}
+.fromm-translate {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f2f2f5;
+  color: #8a8a92;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.fromm-poll {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+}
+.fromm-poll > span {
+  background: #fff;
+  border-radius: 10px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+.fromm-poll > span.voted {
+  outline: 2px solid #f43f5e;
+  font-weight: 700;
+}
+.fromm-poll small {
+  color: #9a9aa1;
+}
+.fromm-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 10px 12px;
+  padding: 7px 8px 7px 16px;
+  border-radius: 999px;
+  background: #f4f4f7;
+  color: #555;
+  flex-shrink: 0;
+}
+.fromm-composer input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 14px;
+  color: #222;
+}
+.fromm-composer input::placeholder {
+  color: #b9b9c0;
+}
+.fromm-send {
+  border: 0;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f43f5e;
+  color: #fff;
+}

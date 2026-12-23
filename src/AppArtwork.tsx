@@ -55,6 +55,17 @@ const native = new Set([
 /** Code-drawn artwork; no extracted Apple bitmap, SF Symbol or font is embedded. */
 function DrawnArtwork({ id, date }: { id: string; date?: string }) {
   const uid = useId().replaceAll(":", "");
+  if (id === "fromm")
+    return (
+      <svg className="app-artwork" viewBox="0 0 64 64" aria-label="fromm">
+        <rect width="64" height="64" fill="#f5e900" />
+        <g fill="#3a2b20">
+          <rect x="25" y="13" width="27" height="11" rx="5.5" />
+          <rect x="13" y="27" width="32" height="11" rx="5.5" />
+          <path d="M24 41h11v5.5A5.5 5.5 0 0 1 29.5 52h-5.5z" />
+        </g>
+      </svg>
+    );
   if (detailedIcons.has(id)) return <DetailedArtwork id={id} />;
   if (!native.has(id)) {
     const Icon = getApp(id).icon;

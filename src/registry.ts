@@ -176,6 +176,7 @@ const definitions: [
     MessageCircle,
     ["好友", "聊天"],
   ],
+  ["fromm", "fromm", "messaging", "#f5e900", MessageCircle, ["聊天"]],
   ["appstore", "App Store", "system", "#087cff", ShoppingBag, ["搜索"]],
   ["threads", "Threads", "social", "#4d5150", AtSign, ["动态", "回复"]],
 ];
