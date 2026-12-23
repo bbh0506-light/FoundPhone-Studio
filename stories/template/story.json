@@ -3,7 +3,7 @@
   "id": "oppa-small-phone",
   "title": "伯贤手机",
   "description": "너꺼의 fromm과 KakaoTalk이 있는 伯贤手机",
-  "revision": 8,
+  "revision": 9,
   "phone": {
     "owner": "伯贤",
     "date": "2026-10-25",
@@ -63,7 +63,8 @@
       "dock": true,
       "folder": "",
       "icon": ""
-    }
+    },
+    "maps"
   ],
   "contacts": [
     {
@@ -1333,6 +1334,25 @@
           "likeLabel": "27.8万"
         },
         "likes": 422000,
+        "comments": []
+      }
+    ],
+    "maps": [
+      {
+        "id": "maps-hannam",
+        "title": "汉南洞 한남동",
+        "body": "导航到首尔龙山区汉南洞",
+        "sender": "地图",
+        "time": "2026-10-25 09:41",
+        "kind": "text",
+        "media": "",
+        "meta": {
+          "route": "true",
+          "destination": "汉南洞 한남동",
+          "eta": "12 分钟",
+          "distance": "3.2 公里"
+        },
+        "likes": 0,
         "comments": []
       }
     ]

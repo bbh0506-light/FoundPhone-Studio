@@ -12,6 +12,7 @@ import {
   Home,
   MapPin,
   MessageCircle,
+  Navigation,
   MoreHorizontal,
   Plus,
   Repeat2,
@@ -795,6 +796,98 @@ export function DouyinSkin(p: Props) {
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+export function HannamMapsSkin(p: Props) {
+  const [navigating, setNavigating] = useState(false);
+  const route = p.items.find((i) => meta(i, "route") === "true") ?? p.items[0];
+  const dest = meta(route, "destination", "汉南洞 한남동");
+  const eta = meta(route, "eta", "12 分钟");
+  const distance = meta(route, "distance", "3.2 公里");
+  return (
+    <div className="bh-map">
+      <header className="bh-map-top">
+        <button aria-label="返回" onClick={p.onBack}>
+          <ArrowLeft size={20} />
+        </button>
+        <div className="bh-map-search">
+          <Search size={15} />
+          <span>{dest}</span>
+        </div>
+      </header>
+      <svg
+        className="bh-map-svg"
+        viewBox="0 0 360 520"
+        role="img"
+        aria-label="首尔汉南洞导航地图"
+      >
+        <rect width="360" height="520" fill="#eef2e4" />
+        {/* Han River */}
+        <path d="M0 430 Q120 400 210 428 T360 415 V520 H0 Z" fill="#a8d4e6" />
+        <text x="150" y="478" className="bh-map-water">한강 汉江</text>
+        {/* parks */}
+        <rect x="238" y="70" width="96" height="86" rx="18" fill="#cfe3bd" />
+        <rect x="18" y="250" width="82" height="70" rx="16" fill="#d8e8c6" />
+        {/* streets */}
+        <g stroke="#ffffff" strokeLinecap="round">
+          <path d="M-10 150 H370" strokeWidth="17" />
+          <path d="M-10 300 H370" strokeWidth="14" />
+          <path d="M70 -10 V440" strokeWidth="14" />
+          <path d="M205 -10 V450" strokeWidth="17" />
+          <path d="M310 -10 V430" strokeWidth="12" />
+          <path d="M-10 385 Q150 350 370 380" strokeWidth="12" />
+          <path d="M205 450 L250 520" strokeWidth="13" />
+        </g>
+        <g stroke="#f3d27a" strokeLinecap="round" fill="none">
+          <path d="M-10 150 H370" strokeWidth="3" strokeDasharray="10 8" />
+          <path d="M205 -10 V450" strokeWidth="3" strokeDasharray="10 8" />
+        </g>
+        {/* route: Itaewon -> Hannam-dong */}
+        <path
+          d="M70 300 H205 V215 H262"
+          fill="none"
+          stroke="#2f7df6"
+          strokeWidth="8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={navigating ? "bh-map-route-live" : ""}
+        />
+        <circle cx="70" cy="300" r="10" fill="#fff" stroke="#2f7df6" strokeWidth="5" />
+        <text x="42" y="332" className="bh-map-label">이태원 梨泰院</text>
+        <text x="112" y="140" className="bh-map-label">한남대로</text>
+        <text x="214" y="398" className="bh-map-label">한남대교</text>
+        <text x="252" y="118" className="bh-map-label">남산공원</text>
+        {/* destination pin */}
+        <g transform="translate(262 215)">
+          <path d="M0 4 C-16 -14 -16 -38 0 -38 C16 -38 16 -14 0 4Z" fill="#e5484d" />
+          <circle cy="-25" r="6.5" fill="#fff" />
+        </g>
+        <rect x="216" y="150" width="118" height="30" rx="9" fill="#1c1c1e" />
+        <text x="275" y="170" textAnchor="middle" className="bh-map-dest">
+          한남동 汉南洞
+        </text>
+      </svg>
+      <section className="bh-map-sheet">
+        <div className="bh-map-grab" />
+        <h2>
+          <MapPin size={19} color="#e5484d" /> {dest}
+        </h2>
+        <p className="bh-map-sub">首尔特别市 龙山区 · Hannam-dong</p>
+        <div className="bh-map-meta">
+          <strong>{eta}</strong>
+          <span>{distance}</span>
+          <span>{navigating ? "导航中 · 沿汉南大路直行" : "经汉南大路"}</span>
+        </div>
+        <button
+          className="bh-map-start"
+          onClick={() => setNavigating((v) => !v)}
+        >
+          <Navigation size={17} />
+          {navigating ? "结束导航" : "开始导航"}
+        </button>
+      </section>
     </div>
   );
 }

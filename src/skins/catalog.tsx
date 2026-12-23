@@ -28,7 +28,7 @@ export const catalogSkins = {
   reminders: skin(system, "RemindersSkin"),
   files: skin(system, "FilesSkin"),
   music: skin(system, "MusicSkin"),
-  maps: skin(system, "MapsSkin"),
+  maps: skin(baekhyun, "HannamMapsSkin"),
   weather: skin(system, "WeatherSkin"),
   wallet: skin(system, "WalletSkin"),
   health: skin(system, "HealthSkin"),
