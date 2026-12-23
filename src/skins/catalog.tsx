@@ -11,10 +11,11 @@ function skin<T>(load: () => Promise<T>, name: keyof T) {
   }));
 }
 const mymy = () => import("../vendor/mymy/Apps");
+const baekhyun = () => import("./BaekhyunSocial");
 export const catalogSkins = {
   kakao: skin(mymy, "MymyKakao"),
   fromm: skin(messaging, "FrommSkin"),
-  instagram: skin(mymy, "MymyInstagram"),
+  instagram: skin(baekhyun, "InstagramSkin"),
   phone: skin(system, "PhoneSkin"),
   contacts: skin(system, "ContactsSkin"),
   photos: skin(system, "PhotosSkin"),
@@ -39,10 +40,10 @@ export const catalogSkins = {
   line: skin(messaging, "LineSkin"),
   messenger: skin(messaging, "MessengerSkin"),
   weibo: skin(social, "WeiboSkin"),
-  twitter: skin(mymy, "MymyX"),
-  threads: skin(() => import("./ThreadsReference"), "ThreadsReference"),
+  twitter: skin(baekhyun, "XSkin"),
+  threads: skin(baekhyun, "ThreadsSkin"),
   facebook: skin(social, "FacebookSkin"),
-  redbook: skin(social, "RedbookSkin"),
+  redbook: skin(baekhyun, "RedbookSkin"),
   pinterest: skin(social, "PinterestSkin"),
   reddit: skin(social, "RedditSkin"),
   forum: skin(social, "ForumSkin"),
@@ -51,7 +52,7 @@ export const catalogSkins = {
   netease: skin(media, "NeteaseSkin"),
   youtube: skin(media, "YouTubeSkin"),
   bilibili: skin(media, "BilibiliSkin"),
-  douyin: skin(media, "DouyinSkin"),
+  douyin: skin(baekhyun, "DouyinSkin"),
   tiktok: skin(media, "TikTokSkin"),
   netflix: skin(media, "NetflixSkin"),
   alipay: skin(commerce, "AlipaySkin"),

@@ -1,0 +1,830 @@
+/* Baekhyun phone: dark profile skins for Threads, Instagram and X. */
+.bh-ui {
+  background: #000;
+  color: #f5f5f5;
+  position: relative;
+  font-size: 13px;
+}
+.bh-ui button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.bh-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 6px 14px;
+  flex-shrink: 0;
+}
+.bh-topbar > button,
+.bh-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bh-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-bottom: 24px;
+}
+.bh-verified {
+  vertical-align: -3px;
+  flex-shrink: 0;
+}
+.bh-avatar {
+  display: inline-flex;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+.bh-avatar svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.bh-avatar-bbh {
+  background: #f4f1ea;
+}
+.bh-avatar-bbh span {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 22% 6%;
+  background: #14151f;
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: 0.5px;
+}
+.bh-avatar-bbh i {
+  font-style: normal;
+  font-size: 11px;
+}
+.bh-avatar-bbh i:nth-child(1) {
+  color: #ff4d6d;
+}
+.bh-avatar-bbh i:nth-child(3) {
+  color: #ffd60a;
+}
+.bh-avatar-bbh i:nth-child(5) {
+  color: #4cc9f0;
+}
+.bh-avatar-bbh i:nth-child(2),
+.bh-avatar-bbh i:nth-child(4) {
+  color: #e8e8e8;
+  font-size: 8px;
+}
+.bh-actions {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px 4px;
+}
+.bh-actions button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #262626;
+  border-radius: 10px;
+  padding: 9px 0;
+  font-weight: 600;
+}
+.bh-empty {
+  text-align: center;
+  color: #8e8e8e;
+  padding: 36px 0;
+}
+/* Threads */
+.bh-profile-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18px 16px 0;
+}
+.bh-profile-head h1 {
+  font-size: 24px;
+  margin: 0 0 4px;
+}
+.bh-handle {
+  margin: 0;
+  font-size: 14px;
+}
+.bh-followers {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a8a8a8;
+  padding: 12px 16px 0;
+  margin: 0;
+}
+.bh-tabs {
+  display: flex;
+  margin-top: 16px;
+  border-bottom: 1px solid #262626;
+}
+.bh-tabs button {
+  flex: 1;
+  padding: 10px 0;
+  color: #777;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+}
+.bh-tabs button.on {
+  color: #f5f5f5;
+  border-bottom-color: #f5f5f5;
+}
+.bh-post {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #1c1c1c;
+}
+.bh-post-main {
+  flex: 1;
+  min-width: 0;
+}
+.bh-post-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 4px;
+}
+.bh-post-head small {
+  color: #777;
+}
+.bh-threads-mark {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 17px;
+}
+.bh-post-body {
+  display: block;
+  text-align: left;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.bh-post-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  color: #d6d6d6;
+}
+.bh-post-actions button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.bh-liked {
+  color: #ff3040;
+}
+/* Instagram */
+.bh-ig-topbar {
+  justify-content: flex-start;
+  gap: 14px;
+}
+.bh-ig-name {
+  font-size: 17px;
+  margin-right: auto;
+}
+.bh-ig-head {
+  display: flex;
+  gap: 18px;
+  padding: 8px 16px 0;
+  align-items: center;
+}
+.bh-ig-name-block {
+  flex: 1;
+  min-width: 0;
+}
+.bh-ig-name-block h1 {
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.bh-ig-stats {
+  display: flex;
+  gap: 10px;
+}
+.bh-ig-stats > div {
+  flex: 1;
+}
+.bh-ig-stats b {
+  display: block;
+  font-size: 15px;
+}
+.bh-ig-stats small {
+  color: #d6d6d6;
+}
+.bh-ig-followed {
+  color: #d6d6d6;
+  padding: 14px 16px 0;
+  margin: 0;
+  line-height: 1.45;
+}
+.bh-ig-buttons .bh-ig-add {
+  flex: 0 0 42px;
+}
+.bh-ig-tabs {
+  display: flex;
+  margin-top: 16px;
+}
+.bh-ig-tabs button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 9px 0;
+  color: #8e8e8e;
+  border-bottom: 1px solid transparent;
+}
+.bh-ig-tabs button.on {
+  color: #f5f5f5;
+  border-bottom-color: #f5f5f5;
+}
+.bh-ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 2px;
+}
+.bh-ig-grid button {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #1c1c1c;
+}
+.bh-ig-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bh-ig-multi {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  box-shadow: -3px 3px 0 -1px rgba(0, 0, 0, 0.35);
+}
+.bh-ig-post header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+.bh-ig-post > img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+.bh-ig-actions {
+  padding: 10px 12px 0;
+  margin: 0;
+}
+.bh-ig-actions .bh-save {
+  margin-left: auto;
+}
+.bh-ig-caption {
+  padding: 8px 12px 0;
+  margin: 0;
+  line-height: 1.45;
+}
+.bh-ig-time {
+  display: block;
+  color: #8e8e8e;
+  padding: 5px 12px 0;
+}
+/* X */
+.bh-x-topbar > button,
+.bh-x-topbar .bh-top-actions button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #16181c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bh-x-banner {
+  height: 92px;
+  background: linear-gradient(180deg, #3a3f44, #22262b);
+}
+.bh-x-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 16px;
+  margin-top: -34px;
+}
+.bh-x-head .bh-avatar-x {
+  border: 4px solid #000;
+}
+.bh-x-head-actions {
+  display: flex;
+  gap: 8px;
+}
+.bh-x-head-actions button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #536471;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bh-x-name {
+  font-size: 20px;
+  margin: 10px 16px 0;
+}
+.bh-x-handle {
+  color: #71767b;
+  margin: 2px 16px 0;
+}
+.bh-x-bio {
+  margin: 12px 16px 0;
+}
+.bh-x-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #71767b;
+  margin: 10px 16px 0;
+}
+.bh-x-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.bh-x-counts {
+  margin: 10px 16px 0;
+  color: #71767b;
+}
+.bh-x-counts b {
+  color: #f5f5f5;
+}
+.bh-x-followed {
+  color: #71767b;
+  margin: 10px 16px 0;
+  line-height: 1.45;
+}
+.bh-x-buttons button {
+  background: none;
+  border: 1px solid #536471;
+  border-radius: 999px;
+}
+.bh-x-tabs {
+  display: flex;
+  margin-top: 14px;
+  border-bottom: 1px solid #2f3336;
+}
+.bh-x-tabs button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 11px 0;
+  color: #71767b;
+  font-weight: 700;
+}
+.bh-x-tabs button.on {
+  color: #f5f5f5;
+  box-shadow: inset 0 -3px 0 #1d9bf0;
+}
+.bh-x-post {
+  border-bottom-color: #2f3336;
+}
+.bh-x-mark {
+  margin-left: auto;
+  display: flex;
+}
+.bh-x-translated {
+  display: block;
+  color: #71767b;
+  margin-bottom: 3px;
+}
+.bh-x-media {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #2f3336;
+}
+.bh-x-media img {
+  width: 100%;
+  display: block;
+}
+.bh-x-actions {
+  justify-content: space-between;
+  color: #71767b;
+  padding-right: 8px;
+}
+.bh-x-scroll {
+  padding-bottom: 70px;
+}
+.bh-x-compose {
+  position: absolute;
+  right: 16px;
+  bottom: 66px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #1d9bf0;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+.bh-x-nav {
+  display: flex;
+  border-top: 1px solid #2f3336;
+  background: #000;
+  flex-shrink: 0;
+  padding: 8px 0 12px;
+}
+.bh-x-nav button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.bh-x-badge {
+  position: absolute;
+  top: -5px;
+  margin-left: 22px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #f91880;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bh-x-badge-one {
+  background: #1d9bf0;
+}
+/* Shared purple avatar (Redbook / Douyin) */
+.bh-avatar-purple {
+  background: radial-gradient(circle at 35% 30%, #c084fc, #7c3aed 70%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-align: center;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+/* Redbook */
+.bh-redbook {
+  background: #f7f7f8;
+  color: #222;
+}
+.bh-rb-topbar {
+  background: linear-gradient(180deg, #8b5cf6, #a78bfa);
+  color: #fff;
+}
+.bh-rb-head {
+  background: linear-gradient(180deg, #a78bfa, #c4b5fd);
+  color: #fff;
+  padding: 10px 18px 20px;
+  text-align: left;
+}
+.bh-rb-head .bh-avatar-purple {
+  border: 3px solid rgba(255, 255, 255, 0.85);
+}
+.bh-rb-head h1 {
+  font-size: 21px;
+  margin: 12px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.bh-rb-head h1 small {
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.bh-rb-stats {
+  display: flex;
+  gap: 34px;
+  margin-top: 14px;
+}
+.bh-rb-stats b {
+  display: block;
+  font-size: 16px;
+}
+.bh-rb-stats small {
+  opacity: 0.85;
+}
+.bh-rb-bio {
+  margin: 12px 0 0;
+}
+.bh-rb-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.bh-rb-buttons button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  border-radius: 999px;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.bh-rb-buttons .bh-rb-follow {
+  background: #ff2442;
+  color: #fff;
+}
+.bh-rb-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  background: #fff;
+  padding-top: 4px;
+}
+.bh-rb-tabs button {
+  padding: 10px 2px;
+  color: #888;
+  font-weight: 600;
+}
+.bh-rb-tabs button.on {
+  color: #222;
+  box-shadow: inset 0 -3px 0 #ff2442;
+}
+.bh-rb-grid {
+  columns: 2;
+  column-gap: 8px;
+  padding: 10px;
+}
+.bh-rb-card {
+  break-inside: avoid;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.bh-rb-card > button {
+  display: block;
+  width: 100%;
+}
+.bh-rb-card img {
+  width: 100%;
+  aspect-ratio: 3 / 3.4;
+  object-fit: cover;
+  display: block;
+}
+.bh-rb-card.tall img {
+  aspect-ratio: 3 / 4.2;
+}
+.bh-rb-card h2 {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 8px 9px 0;
+}
+.bh-rb-card p {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #888;
+  font-size: 11px;
+  margin: 7px 9px 9px;
+}
+.bh-rb-card p small {
+  margin-right: auto;
+}
+.bh-rb-card p button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #888;
+}
+.bh-rb-card .bh-avatar-purple {
+  font-size: 4px;
+}
+.bh-rb-detail {
+  background: #fff;
+  min-height: 100%;
+}
+.bh-rb-detail img {
+  width: 100%;
+  display: block;
+}
+.bh-rb-detail h1 {
+  font-size: 17px;
+  margin: 14px 16px 0;
+  line-height: 1.45;
+}
+.bh-rb-detail > p {
+  margin: 10px 16px 0;
+  line-height: 1.6;
+  color: #444;
+}
+.bh-rb-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #888;
+  padding-bottom: 20px;
+}
+.bh-rb-detail-meta .bh-avatar-purple {
+  font-size: 5px;
+}
+.bh-rb-detail-meta button {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #666;
+}
+/* Douyin */
+.bh-douyin {
+  background: #161823;
+}
+.bh-dy-topbar {
+  background: linear-gradient(180deg, #6d28d9, #8b5cf6);
+  color: #fff;
+}
+.bh-dy-head {
+  background: linear-gradient(180deg, #8b5cf6, #161823 92%);
+  padding: 6px 18px 18px;
+}
+.bh-dy-script {
+  font-family: "Snell Roundhand", "Brush Script MT", cursive;
+  font-size: 25px;
+  text-align: center;
+  margin: 2px 0 14px;
+  color: #f5f0ff;
+}
+.bh-dy-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bh-dy-id .bh-avatar-purple {
+  border: 3px solid rgba(255, 255, 255, 0.85);
+}
+.bh-dy-id h1 {
+  font-size: 20px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.bh-dy-id h1 small {
+  font-size: 11px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.bh-dy-id p {
+  margin: 5px 0 0;
+  color: #d8d8e0;
+}
+.bh-dy-stats {
+  display: flex;
+  gap: 38px;
+  margin-top: 16px;
+}
+.bh-dy-stats b {
+  display: block;
+  font-size: 16px;
+}
+.bh-dy-stats small {
+  color: #b9b9c6;
+}
+.bh-dy-meta {
+  display: flex;
+  gap: 8px;
+  margin: 13px 0 0;
+  flex-wrap: wrap;
+}
+.bh-dy-meta span {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+.bh-dy-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+.bh-dy-buttons button {
+  flex: 1;
+  background: #2f3040;
+  border-radius: 6px;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.bh-dy-buttons .bh-dy-follow {
+  background: #fe2c55;
+}
+.bh-dy-tabs {
+  display: flex;
+  border-bottom: 1px solid #262836;
+}
+.bh-dy-tabs button {
+  flex: 1;
+  padding: 11px 0;
+  color: #9a9aad;
+  font-weight: 600;
+}
+.bh-dy-tabs button small {
+  font-weight: 400;
+}
+.bh-dy-tabs button.on {
+  color: #fff;
+  box-shadow: inset 0 -2px 0 #fff;
+}
+.bh-dy-collections {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px 2px;
+}
+.bh-dy-collections button {
+  background: #23242f;
+  border-radius: 999px;
+  padding: 7px 13px;
+}
+.bh-dy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 12px;
+}
+.bh-dy-grid button {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #23242f;
+}
+.bh-dy-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bh-dy-grid span {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #fff;
+  font-size: 11px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+.bh-dy-detail {
+  position: relative;
+  background: #000;
+  min-height: 100%;
+}
+.bh-dy-detail img {
+  width: 100%;
+  display: block;
+}
+.bh-dy-detail-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 22px;
+}
+.bh-dy-detail-bar p {
+  margin: 5px 0 0;
+  color: #e8e8ee;
+}
+.bh-dy-detail-bar > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
