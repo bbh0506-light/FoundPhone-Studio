@@ -3,7 +3,7 @@
   "id": "oppa-small-phone",
   "title": "伯贤手机",
   "description": "너꺼의 fromm과 KakaoTalk이 있는 伯贤手机",
-  "revision": 10,
+  "revision": 11,
   "phone": {
     "owner": "伯贤",
     "date": "2026-10-25",
@@ -68,6 +68,13 @@
   ],
   "contacts": [
     {
+      "id": "aili",
+      "name": "爱丽",
+      "phone": "",
+      "bio": "属于伯贤的爱丽",
+      "avatar": ""
+    },
+    {
       "id": "oppa",
       "name": "너꺼",
       "phone": "",
@@ -82,7 +89,8 @@
       "title": "너꺼",
       "participants": [
         "owner",
-        "oppa"
+        "oppa",
+        "aili"
       ],
       "messages": [
         {
@@ -366,6 +374,89 @@
           "body": "나랑 놀자!!",
           "senderId": "oppa",
           "time": "11:16"
+        },
+        {
+          "id": "kakao-48",
+          "body": "【捡到一部手机，锁屏是舞台上聚光灯下的边伯贤，消息框弹出来的时候，指尖都顿了一下】",
+          "senderId": "oppa",
+          "time": "21:06"
+        },
+        {
+          "id": "kakao-49",
+          "body": "今天忙完了吗",
+          "senderId": "oppa",
+          "time": "21:06"
+        },
+        {
+          "id": "kakao-50",
+          "body": "刚忙完，路上有点累，还在慢慢走",
+          "senderId": "aili",
+          "outgoing": true,
+          "time": "21:07"
+        },
+        {
+          "id": "kakao-51",
+          "body": "怎么不早点和我说，有没有好好吃饭",
+          "senderId": "oppa",
+          "time": "21:07"
+        },
+        {
+          "id": "kakao-52",
+          "body": "随便对付了一口，今天事情好多，有点提不起劲",
+          "senderId": "aili",
+          "outgoing": true,
+          "time": "21:08"
+        },
+        {
+          "id": "kakao-53",
+          "body": "傻瓜，再忙也要照顾好自己。不用一直逼着自己坚强，不用时时刻刻都闪闪发光，累了就停下来歇一会。",
+          "senderId": "oppa",
+          "time": "21:09"
+        },
+        {
+          "id": "kakao-54",
+          "body": "可是一想到你还在不停努力，我就不想掉队",
+          "senderId": "aili",
+          "outgoing": true,
+          "time": "21:10"
+        },
+        {
+          "id": "kakao-55",
+          "body": "我努力，不是为了让你逼着自己追赶我。我站在舞台上唱歌，是希望我的声音可以接住你所有不开心的时刻。",
+          "senderId": "oppa",
+          "time": "21:11"
+        },
+        {
+          "id": "kakao-56",
+          "body": "伯贤，你对我来说是特别的存在",
+          "senderId": "aili",
+          "outgoing": true,
+          "time": "21:12"
+        },
+        {
+          "id": "kakao-57",
+          "body": "我知道。我一直都知道，有一群人隔着很远，在认真爱着我。我也在朝着你们慢慢走，我们不用急，总有见面的那天。",
+          "senderId": "oppa",
+          "time": "21:13"
+        },
+        {
+          "id": "kakao-58",
+          "body": "那见面的时候，你会认出我吗",
+          "senderId": "aili",
+          "outgoing": true,
+          "time": "21:14"
+        },
+        {
+          "id": "kakao-59",
+          "body": "会的。在人海里，我会一眼找到属于我的爱丽。",
+          "senderId": "oppa",
+          "time": "21:14"
+        },
+        {
+          "id": "kakao-60",
+          "body": "别想太多啦，早点回家，到家了和我说一声。要是夜里睡不着，就听听歌，就当是我陪着你。",
+          "senderId": "oppa",
+          "time": "21:15"
         }
       ]
     },
@@ -1376,6 +1467,11 @@
           "type": "notification",
           "key": "",
           "value": "备忘 锁屏密码是生日 0506"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk 伯贤 今天忙完了吗"
         }
       ]
     },
