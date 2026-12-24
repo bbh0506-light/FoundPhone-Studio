@@ -1046,6 +1046,435 @@
           "meta": {
             "translation": "今天吃了宵夜，明天脸会肿肿的!!"
           }
+        },
+        {
+          "id": "fromm-44",
+          "body": "내가 운전하거나 그럴때 목소리가 잘 안들리는 것 같아서 차 소리가 커서",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:22",
+          "meta": {
+            "translation": "我开车或者做那种时候，好像声音听不清楚，所以车声很大。"
+          }
+        },
+        {
+          "id": "fromm-45",
+          "body": "내 목소리 잘 들리게~~ㅎㅎ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:23",
+          "meta": {
+            "translation": "让我的声音听得更清楚~~呵呵"
+          }
+        },
+        {
+          "id": "fromm-46",
+          "body": "今天为什么有点难为情？",
+          "senderId": "owner",
+          "time": "2026-12-24 17:23"
+        },
+        {
+          "id": "fromm-47",
+          "body": "마이크는 이러쿵저러쿵 많이 쓸 것 같아서 샀어!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:23",
+          "meta": {
+            "translation": "因为觉得麦克风会经常用，所以买了！"
+          }
+        },
+        {
+          "id": "fromm-48",
+          "body": "크리스마스트리는 절대 우리집에 들어올 수 없어.. 미안햌ㅋㅋ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:23",
+          "meta": {
+            "translation": "圣诞树绝对进不了我们家..对不起ㅋㅋ"
+          }
+        },
+        {
+          "id": "fromm-49",
+          "body": "치우는 게 더 힘들어...",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:23",
+          "meta": {
+            "translation": "清理起来更费劲......"
+          }
+        },
+        {
+          "id": "fromm-50",
+          "body": "냄새도 안좋아...",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:23",
+          "meta": {
+            "translation": "味道也不好......"
+          }
+        },
+        {
+          "id": "fromm-51",
+          "body": "这样你的声音就听得更清楚了",
+          "senderId": "owner",
+          "time": "2026-12-24 17:23"
+        },
+        {
+          "id": "fromm-52",
+          "body": "크리스마스 선물은 나야!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:23",
+          "meta": {
+            "translation": "圣诞礼物就是我！"
+          }
+        },
+        {
+          "id": "fromm-53",
+          "body": "밥도먹고~~ 놀고~~ 케잌도하고~~~",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:24",
+          "meta": {
+            "translation": "吃饭~~玩~~还做蛋糕~~~"
+          }
+        },
+        {
+          "id": "fromm-54",
+          "body": "把自己打包成圣诞礼物送过来",
+          "senderId": "owner",
+          "time": "2026-12-24 17:24"
+        },
+        {
+          "id": "fromm-55",
+          "body": "천천히 보내라고?.. 알겠ㅇ....",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:24",
+          "meta": {
+            "translation": "让我慢慢送走吗？明白......"
+          }
+        },
+        {
+          "id": "fromm-56",
+          "body": "还做蛋糕，我天哪",
+          "senderId": "owner",
+          "time": "2026-12-24 17:24"
+        },
+        {
+          "id": "fromm-57",
+          "body": "고품격asmr",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:24",
+          "meta": {
+            "translation": "高品质asmr"
+          }
+        },
+        {
+          "id": "fromm-58",
+          "body": "不敢想象这个圣诞节有多快",
+          "senderId": "owner",
+          "time": "2026-12-24 17:24"
+        },
+        {
+          "id": "fromm-59",
+          "body": "내가 통틀어서 제일 먼저 한다.. ㅎㅎ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:24",
+          "meta": {
+            "translation": "我算是第一个做的......哈哈"
+          }
+        },
+        {
+          "id": "fromm-60",
+          "body": "내 숨소리 목소리까지 다 귀에 담아가렴!! ㅎㅎ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:25",
+          "meta": {
+            "translation": "连我的呼吸声和声音都请全部录进耳朵里！！哈哈"
+          }
+        },
+        {
+          "id": "fromm-61",
+          "body": "相信你一定能成功",
+          "senderId": "owner",
+          "time": "2026-12-24 17:25"
+        },
+        {
+          "id": "fromm-62",
+          "body": "ㅎㅎㅎㅎ라디오느낌으로 자기전에도 그 마이크로 음성라이브도하고ㅎㅎ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:25",
+          "meta": {
+            "translation": "哈哈哈，像广播一样，睡前还能用那个麦克风进行语音直播，哈哈"
+          }
+        },
+        {
+          "id": "fromm-63",
+          "body": "허허허허",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:25",
+          "meta": {
+            "translation": "呵呵呵呵"
+          }
+        },
+        {
+          "id": "fromm-64",
+          "body": "아주재미질 것 같단다!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:25",
+          "meta": {
+            "translation": "听起来会非常有趣！"
+          }
+        },
+        {
+          "id": "fromm-65",
+          "body": "这也太棒了吧",
+          "senderId": "owner",
+          "time": "2026-12-24 17:26"
+        },
+        {
+          "id": "fromm-66",
+          "body": "우리 라이브 몇시쯤 시작할까?!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:26",
+          "meta": {
+            "translation": "我们的直播大概几点开始？"
+          }
+        },
+        {
+          "id": "fromm-67",
+          "body": "한~~~ 열시정도면 좋을 것 같아!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:26",
+          "meta": {
+            "translation": "大概一到十点就好了！"
+          }
+        },
+        {
+          "id": "fromm-68",
+          "body": "나랑 데이트인데 약속안잡았지?!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:26",
+          "meta": {
+            "translation": "是和我约会，但没约吗？！"
+          }
+        },
+        {
+          "id": "fromm-69",
+          "body": "24일 10시",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:26",
+          "meta": {
+            "translation": "24日10点"
+          }
+        },
+        {
+          "id": "fromm-70",
+          "body": "洗澡也用麦克风",
+          "senderId": "owner",
+          "time": "2026-12-24 17:26"
+        },
+        {
+          "id": "fromm-71",
+          "body": "기억해!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:26",
+          "meta": {
+            "translation": "记住！"
+          }
+        },
+        {
+          "id": "fromm-72",
+          "body": "这个时间刚好",
+          "senderId": "owner",
+          "time": "2026-12-24 17:26"
+        },
+        {
+          "id": "fromm-73",
+          "body": "종일!?",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:26",
+          "meta": {
+            "translation": "整天！？"
+          }
+        },
+        {
+          "id": "fromm-74",
+          "body": "ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:26",
+          "meta": {
+            "translation": "哈哈哈"
+          }
+        },
+        {
+          "id": "fromm-75",
+          "body": "샤워할 때도 마이크를 사용합니다",
+          "senderId": "owner",
+          "time": "2026-12-24 17:27"
+        },
+        {
+          "id": "fromm-76",
+          "body": "刚好让时间过得慢一点",
+          "senderId": "owner",
+          "time": "2026-12-24 17:27"
+        },
+        {
+          "id": "fromm-77",
+          "body": "24일 10시! 나랑안놀고 24일에 나가면 26일날 깨는거야 애들아^^",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:27",
+          "meta": {
+            "translation": "24日10点！如果不和我玩，24号出去的话，26号就会醒来的，孩子们^^"
+          }
+        },
+        {
+          "id": "fromm-78",
+          "body": "你那边有没有中文翻译？",
+          "senderId": "owner",
+          "time": "2026-12-24 17:27"
+        },
+        {
+          "id": "fromm-79",
+          "body": "우웅 한국시간 22시!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:27",
+          "meta": {
+            "translation": "呜呜，韩国时间22点！"
+          }
+        },
+        {
+          "id": "fromm-80",
+          "body": "啊啊啊",
+          "senderId": "owner",
+          "time": "2026-12-24 17:28"
+        },
+        {
+          "id": "fromm-81",
+          "body": "애들아 오전 10시가아니야!!><",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:28",
+          "meta": {
+            "translation": "孩子们，不是上午10点！！><"
+          }
+        },
+        {
+          "id": "fromm-82",
+          "body": "那就是中国时间9:00",
+          "senderId": "owner",
+          "time": "2026-12-24 17:28"
+        },
+        {
+          "id": "fromm-83",
+          "body": "上午也不是不行",
+          "senderId": "owner",
+          "time": "2026-12-24 17:28"
+        },
+        {
+          "id": "fromm-84",
+          "body": "chain9:00",
+          "senderId": "owner",
+          "time": "2026-12-24 17:28"
+        },
+        {
+          "id": "fromm-85",
+          "body": "내가 시작 전에 공지할게!ㅎㅎ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:29",
+          "meta": {
+            "translation": "我来开始前通知一下！哈哈"
+          }
+        },
+        {
+          "id": "fromm-86",
+          "body": "프롬에서 라이브 할거야!ㅎㅎ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:29",
+          "meta": {
+            "translation": "我要在From直播！哈哈"
+          }
+        },
+        {
+          "id": "fromm-87",
+          "body": "아마 집에서하는거라 끊기지 않을거야!ㅎㅎ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:29",
+          "meta": {
+            "translation": "可能是在家做的，不会断线的！哈哈"
+          }
+        },
+        {
+          "id": "fromm-88",
+          "body": "那特别好",
+          "senderId": "owner",
+          "time": "2026-12-24 17:29"
+        },
+        {
+          "id": "fromm-89",
+          "body": "爱fromm",
+          "senderId": "owner",
+          "time": "2026-12-24 17:30"
+        },
+        {
+          "id": "fromm-90",
+          "body": "유성이는 아쉽게도 ...^^ 출연을 안하기로 했어!ㅋㅋㅋㅋㅋ",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:30",
+          "meta": {
+            "translation": "可惜的是，流星......^^我决定不出演了！哈哈哈"
+          }
+        },
+        {
+          "id": "fromm-91",
+          "body": "아직 뭘 먹을지는 결정하지 않았어!!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:30",
+          "meta": {
+            "translation": "还没决定吃什么！！"
+          }
+        },
+        {
+          "id": "fromm-92",
+          "body": "일단 우리 먹방을 하고!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:30",
+          "meta": {
+            "translation": "先来吃播吧！"
+          }
+        },
+        {
+          "id": "fromm-93",
+          "body": "太棒了，太棒了",
+          "senderId": "owner",
+          "time": "2026-12-24 17:31"
+        },
+        {
+          "id": "fromm-94",
+          "body": "소화시킬겸 놀고!!!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:31",
+          "meta": {
+            "translation": "顺便消化一下，去玩吧!!!"
+          }
+        },
+        {
+          "id": "fromm-95",
+          "body": "초 불자!",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:31",
+          "meta": {
+            "translation": "点蜡烛吧!"
+          }
+        },
+        {
+          "id": "fromm-96",
+          "body": "호로로로록하는걸 먹고싶긴해",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:31",
+          "meta": {
+            "translation": "我想吃那种呼噜呼噜的声音。"
+          }
+        },
+        {
+          "id": "fromm-97",
+          "body": "그치만 뭐가좋을지모르게따",
+          "senderId": "oppa",
+          "time": "2026-12-24 17:31",
+          "meta": {
+            "translation": "不过不知道什么好。"
+          }
         }
       ]
     }
