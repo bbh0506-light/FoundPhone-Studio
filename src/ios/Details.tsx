@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { RichText } from "../RichText";
 import { safeMedia, type Item } from "../schema";
+import { useResolvedMedia } from "../hdPhotos";
 export const nativeDetailApps = new Set([
   "notes",
   "photos",
@@ -35,7 +36,7 @@ export function NativeDetail({
   const [favorite, setFavorite] = useState(item.favorite),
     [copied, setCopied] = useState(false),
     [call, setCall] = useState(false);
-  const media = safeMedia(item.media),
+  const media = useResolvedMedia(item.media, safeMedia(item.media)),
     name =
       app === "notes"
         ? "备忘录"

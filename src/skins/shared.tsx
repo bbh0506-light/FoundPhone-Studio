@@ -11,6 +11,7 @@ import {
 import { useRef, useState, type ReactNode } from "react";
 import type { SkinProps } from "../AppSkins";
 import { safeMedia, type Item } from "../schema";
+import { useResolvedMedia } from "../hdPhotos";
 export type Props = SkinProps;
 export const meta = (
   i: Pick<Item, "meta"> | undefined,
@@ -112,7 +113,7 @@ export function Media({
   item: Item;
   className?: string;
 }) {
-  const src = safeMedia(item.media);
+  const src = useResolvedMedia(item.media, safeMedia(item.media));
   return src ? (
     item.kind === "audio" ? (
       <audio className={className} controls src={src} />

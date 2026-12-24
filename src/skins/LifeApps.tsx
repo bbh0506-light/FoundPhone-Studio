@@ -38,11 +38,19 @@ let albumCache: Promise<string[]> | null = null;
 function loadAlbumPhotos(): Promise<string[]> {
   albumCache ??= fetch(new URL("work.json", document.baseURI))
     .then((r) => r.json())
-    .then((work: { data?: { photos?: { media?: string }[] } }) =>
-      (work.data?.photos ?? [])
-        .map((p) => p.media ?? "")
-        .filter((m) => m.startsWith("data:image/")),
-    )
+    .then(async (work: { data?: { photos?: { media?: string }[] } }) => {
+      const { isHdPhoto, loadHdPhoto } = await import("../hdPhotos");
+      const list = (work.data?.photos ?? []).map((p) => p.media ?? "");
+      return Promise.all(
+        list.map((m) =>
+          m.startsWith("data:image/")
+            ? m
+            : isHdPhoto(m)
+              ? loadHdPhoto(m)
+              : "",
+        ),
+      ).then((resolved) => resolved.filter(Boolean));
+    })
     .catch(() => []);
   return albumCache;
 }

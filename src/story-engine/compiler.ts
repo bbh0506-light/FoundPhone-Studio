@@ -154,7 +154,11 @@ export function compileStory(raw: unknown): { story: Story; work: Work } {
       ...raw,
     });
     for (const k of ["media", "avatar"] as const)
-      if (item[k] && !safeMedia(item[k]))
+      if (
+        item[k] &&
+        !safeMedia(item[k]) &&
+        !/^hdphoto:photo-\d+$/.test(item[k])
+      )
         fail(p + "." + k, "仅允许受支持的内嵌媒体，不允许脚本或远程资源");
     if (item.richText) {
       let doc;
