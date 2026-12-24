@@ -8,9 +8,11 @@ import {
   Play,
   Send,
   Share2,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { safeMedia, type Item } from "../schema";
 import { useSkinState } from "../skinState";
 import type { Props } from "./shared";
@@ -305,6 +307,7 @@ export type VideoSlide = {
   caption: string;
   music: string;
   likeLabel: string;
+  seedComments?: string[];
 };
 
 export function VideoFeed({
@@ -324,6 +327,37 @@ export function VideoFeed({
   const [burst, setBurst] = useState("");
   const [drawer, setDrawer] = useState("");
   const [share, setShare] = useState("");
+  const [active, setActive] = useState("");
+  const [muted, setMuted] = useState(true);
+  const [progress, setProgress] = useState<Record<string, number>>({});
+  const feedRef = useRef<HTMLDivElement>(null);
+  const comments = useComments(p, commentKey);
+  // Only the slide mostly on screen plays; others pause.
+  useEffect(() => {
+    const root = feedRef.current;
+    if (!root) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries)
+          if (e.isIntersecting)
+            setActive((e.target as HTMLElement).dataset.slideId ?? "");
+      },
+      { root, threshold: 0.6 },
+    );
+    root.querySelectorAll("[data-slide-id]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [slides.length]);
+  useEffect(() => {
+    feedRef.current
+      ?.querySelectorAll<HTMLVideoElement>("video[data-slide-id]")
+      .forEach((el) => {
+        const id = el.dataset.slideId ?? "";
+        el.muted = muted;
+        if (id === active && !paused.includes(id))
+          void el.play().catch(() => undefined);
+        else el.pause();
+      });
+  }, [active, paused, muted, slides.length]);
   const [collected, setCollected] = useSkinState<string[]>(
     p,
     commentKey + "Collected",
@@ -346,11 +380,11 @@ export function VideoFeed({
     lastTap.current = now;
   };
   return (
-    <div className="video-feed">
+    <div className="video-feed" ref={feedRef}>
       {slides.map((slide) => {
         const isPaused = paused.includes(slide.id);
         return (
-          <section className="video-slide" key={slide.id}>
+          <section className="video-slide" key={slide.id} data-slide-id={slide.id}>
             <button
               className="video-stage"
               aria-label={isPaused ? "播放" : "暂停"}
@@ -359,14 +393,18 @@ export function VideoFeed({
               {slide.videoUrl ? (
                 <video
                   src={slide.videoUrl}
+                  poster={slide.img || undefined}
                   loop
                   playsInline
-                  autoPlay={!isPaused}
-                  muted
-                  ref={(el) => {
-                    if (!el) return;
-                    if (isPaused) el.pause();
-                    else void el.play().catch(() => undefined);
+                  muted={muted}
+                  data-slide-id={slide.id}
+                  onTimeUpdate={(e) => {
+                    const el = e.currentTarget;
+                    if (el.duration)
+                      setProgress((prev) => ({
+                        ...prev,
+                        [slide.id]: el.currentTime / el.duration,
+                      }));
                   }}
                 />
               ) : slide.img ? (
@@ -404,8 +442,21 @@ export function VideoFeed({
               </button>
               <button aria-label="评论" onClick={() => setDrawer(slide.id)}>
                 <MessageCircle size={32} fill="#fff" color="#fff" />
-                <small>评论</small>
+                <small>
+                  {(slide.seedComments?.length ?? 2) +
+                    comments.list(slide.id).length}
+                </small>
               </button>
+              {slide.videoUrl && (
+                <button
+                  aria-label={muted ? "打开声音" : "静音"}
+                  aria-pressed={!muted}
+                  onClick={() => setMuted((m) => !m)}
+                >
+                  {muted ? <VolumeX size={30} /> : <Volume2 size={30} />}
+                  <small>{muted ? "静音" : "声音"}</small>
+                </button>
+              )}
               <button
                 aria-label="收藏"
                 aria-pressed={collected.includes(slide.id)}
@@ -440,7 +491,16 @@ export function VideoFeed({
               </p>
             </div>
             <div className={"video-progress" + (isPaused ? " paused" : "")}>
-              <i />
+              {slide.videoUrl ? (
+                <i
+                  style={{
+                    animation: "none",
+                    transform: `scaleX(${progress[slide.id] ?? 0})`,
+                  }}
+                />
+              ) : (
+                <i />
+              )}
             </div>
           </section>
         );
@@ -461,7 +521,12 @@ export function VideoFeed({
               p={p}
               storageKey={commentKey}
               itemId={drawer}
-              seed={["哥哥好帅!!!", "자기야 看到了吗 ㅎㅎ"]}
+              seed={
+                slides.find((x) => x.id === drawer)?.seedComments ?? [
+                  "哥哥好帅!!!",
+                  "자기야 看到了吗 ㅎㅎ",
+                ]
+              }
             />
           </div>
         </div>

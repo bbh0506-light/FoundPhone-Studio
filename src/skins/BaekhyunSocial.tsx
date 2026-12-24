@@ -28,7 +28,7 @@ import {
   UserPlus,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { safeMedia, type Item } from "../schema";
 import { useSkinState } from "../skinState";
 import { meta, type Props } from "./shared";
@@ -1178,6 +1178,21 @@ export function RedbookSkin(p: Props) {
 export function DouyinSkin(p: Props) {
   const [view, setView] = useState<"home" | "friends" | "compose" | "messages" | "profile">("home");
   const [selected, setSelected] = useState<Item | null>(null);
+  const [realVideos, setRealVideos] = useState<
+    import("../douyinVideos").DouyinVideo[]
+  >([]);
+  const [selectedVideo, setSelectedVideo] = useState<
+    import("../douyinVideos").DouyinVideo | null
+  >(null);
+  useEffect(() => {
+    let alive = true;
+    void import("../douyinVideos").then((m) => {
+      if (alive) setRealVideos(m.douyinVideos);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const [sessionVideos, setSessionVideos] = useState<Record<string, string>>({});
   const { liked, toggle } = useLiked(p, "douyinLiked");
   const { posts: userPosts, publish } = useUserPosts(p, "douyinUserPosts");
@@ -1192,7 +1207,18 @@ export function DouyinSkin(p: Props) {
     "보고싶다 ㅜㅜ",
     "배부르다아아아~~~~",
   ];
+  const realSlides: VideoSlide[] = realVideos.map((v) => ({
+    id: v.id,
+    img: v.poster,
+    videoUrl: v.src,
+    author: meta(profile, "displayName", "BAEKHYUN"),
+    caption: v.caption,
+    music: "BAEKHYUN · " + v.title,
+    likeLabel: v.likeLabel,
+    seedComments: v.seedComments,
+  }));
   const slides: VideoSlide[] = [
+    ...realSlides,
     ...userPosts.map((post) => ({
       id: post.id,
       img: postMedia(post, works),
@@ -1266,7 +1292,25 @@ export function DouyinSkin(p: Props) {
           <p className="bh-empty">还没有私信消息</p>
         </div>
       )}
-      {view === "profile" && (
+      {view === "profile" && selectedVideo && (
+        <div className="bh-dy-video-detail">
+          <button
+            className="bh-dy-video-back"
+            aria-label="返回主页"
+            onClick={() => setSelectedVideo(null)}
+          >
+            <ArrowLeft size={23} />
+          </button>
+          <VideoFeed
+            p={p}
+            slides={realSlides.filter((x) => x.id === selectedVideo.id)}
+            liked={liked}
+            toggleLike={toggle}
+            commentKey="douyinComments"
+          />
+        </div>
+      )}
+      {view === "profile" && !selectedVideo && (
         <div className="bh-scroll bh-dy-scroll">
           {selected ? (
             <article className="bh-dy-detail">
@@ -1357,6 +1401,19 @@ export function DouyinSkin(p: Props) {
                 <button>506号百宝箱</button>
               </div>
               <div className="bh-dy-grid">
+                {realVideos.map((v) => (
+                  <button
+                    key={v.id}
+                    aria-label={v.title}
+                    onClick={() => setSelectedVideo(v)}
+                  >
+                    <img src={v.poster} alt="" loading="lazy" />
+                    <span>
+                      <Heart size={13} fill="#fff" color="#fff" />
+                      {v.likeLabel}
+                    </span>
+                  </button>
+                ))}
                 {userPosts.map((post) => (
                   <button
                     key={post.id}
