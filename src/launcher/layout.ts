@@ -167,6 +167,43 @@ export function validateLayout(raw: unknown, input: Work) {
     ];
     layout.previewLayoutRevision = 1;
   }
+  // Guarantee the seven life apps are on the first home page for every
+  // saved layout (old positions/order/widgets may otherwise push 外卖 to
+  // a later page she cannot swipe to). Pin them right after the original
+  // apps in order, drop their saved positions, and if fixed positions of
+  // other apps still crowd page 1, clear positions so packing is clean.
+  const pinOrder = [
+    "instagram",
+    "twitter",
+    "threads",
+    "douyin",
+    "redbook",
+    "maps",
+    "delivery",
+    "taobao",
+    "wallet",
+    "games",
+    "tickets",
+    "video",
+    "wallpaper",
+  ].filter((id) => layout.apps.some((a) => a.id === id && a.visible && !a.dock));
+  for (const id of pinOrder) delete layout.positions[id];
+  layout.order = [
+    ...pinOrder,
+    ...layout.order.filter((id) => !pinOrder.includes(id)),
+  ];
+  {
+    const firstPage = packHome(homeEntries(layout), layout.positions)[0] ?? [];
+    const visibleLife = [...alwaysVisible].filter((id) =>
+      layout.apps.some((a) => a.id === id && a.installed && a.visible),
+    );
+    if (
+      visibleLife.some(
+        (id) => !firstPage.some((c) => c.entry.key === id),
+      )
+    )
+      layout.positions = {};
+  }
   const entries = homeEntries(layout),
     packed = packHome(entries, layout.positions);
   for (const entry of entries) {

@@ -19,10 +19,37 @@ export default defineConfig(({ command }) => ({
         icons: [{ src: "icon.svg", sizes: "any", type: "image/svg+xml" }],
       },
       workbox: {
+        // New revisions must take over immediately: an old cached bundle
+        // or work.json once hid newly added apps from the player.
+        skipWaiting: true,
         clientsClaim: true,
-        globPatterns: ["**/*.{js,css,html,svg,json,txt,png,jpg}"],
+        cleanupOutdatedCaches: true,
+        // Never precache HTML/JSON: index and work.json always come from
+        // the network first so a new revision is visible on next open.
+        globPatterns: ["**/*.{js,css,svg,png,jpg}"],
         globIgnores: ["**/douyinVideos-*.js", "**/v[0-9][0-9]-*.js"],
         maximumFileSizeToCacheInBytes: 10000000,
+        navigateFallback: null,
+        runtimeCaching: [
+          {
+            urlPattern: /work\.json(\?.*)?$/,
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "work-json",
+              networkTimeoutSeconds: 5,
+              expiration: { maxEntries: 4 },
+            },
+          },
+          {
+            urlPattern: ({ request }) => request.mode === "navigate",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "pages",
+              networkTimeoutSeconds: 5,
+              expiration: { maxEntries: 4 },
+            },
+          },
+        ],
       },
     }),
   ],

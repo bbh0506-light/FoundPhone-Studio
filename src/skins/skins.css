@@ -4340,3 +4340,23 @@ button.fromm-translate{border:0;padding:0;cursor:pointer}
 .album-video-player video{width:100%;max-height:86%;object-fit:contain}
 .album-video-player p{color:#fff;margin:10px 0 0;font-size:14px}
 .album-video-close{position:absolute;top:48px;right:14px;z-index:1;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:16px;cursor:pointer}
+.call-screen{display:flex;flex-direction:column;align-items:center;padding:48px 20px 28px;background:linear-gradient(180deg,#2b2f36,#111318);color:#fff;height:100%}
+.call-head{display:flex;flex-direction:column;align-items:center;gap:6px}
+.call-avatar{width:104px;height:104px;border-radius:50%;object-fit:cover}
+.call-head strong{font-size:28px}
+.call-head small{color:#c9ccd4}
+.call-turns{flex:1;width:100%;overflow-y:auto;margin:22px 0;display:flex;flex-direction:column;gap:10px}
+.call-turn{max-width:82%;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.14)}
+.call-turn.me{align-self:flex-end;background:#34c759}
+.call-turn p{margin:0;font-size:16px}
+.call-turn small{color:#e8eaf0;font-size:12px}
+.call-notice{text-align:center;color:#c9ccd4;font-size:13px}
+.call-actions{display:flex;gap:34px;margin-bottom:16px}
+.call-actions button{display:flex;flex-direction:column;align-items:center;gap:5px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;width:64px;height:64px;justify-content:center;font-size:11px}
+.call-actions button.on{background:#34c759}
+.call-type{display:flex;gap:8px;width:100%;margin-bottom:18px}
+.call-type input{flex:1;border:0;border-radius:20px;padding:11px 16px;font-size:15px}
+.call-type button{border:0;border-radius:50%;width:42px;background:#34c759;color:#fff}
+.call-hangup{border:0;border-radius:50%;width:68px;height:68px;background:#ff3b30;color:#fff;display:grid;place-items:center}
+.call-contact-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.call-hint{text-align:center;color:#8a8f98;font-size:13px}

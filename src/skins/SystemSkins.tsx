@@ -13,16 +13,13 @@ import {
   FileText,
   Folder,
   Globe,
-  Grid,
   Heart,
   Image,
   LockKeyhole,
   MapPin,
   Music,
-  Phone,
   Search,
   SkipForward,
-  Star,
   Users,
   Wallet,
 } from "lucide-react";
@@ -43,146 +40,7 @@ import {
   useContent,
   type Props,
 } from "./shared";
-export function PhoneSkin(p: Props) {
-  const { tab, setTab, q, setQ, items } = useContent(p, "最近通话");
-  const [digits, setDigits] = useState(""),
-    [call, setCall] = useState("");
-  const list = tab === "收藏" ? items.filter((i) => i.favorite) : items;
-  return (
-    <div className="catalog-skin native-phone">
-      <Header p={p} />
-      <div className="catalog-scroll">
-        <h1>{tab}</h1>
-        {tab === "拨号键盘" ? (
-          <div className="dialer">
-            <output>{digits || "输入号码"}</output>
-            <div>
-              {["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map(
-                (k) => (
-                  <button key={k} onClick={() => setDigits((s) => s + k)}>
-                    {k}
-                    <small>
-                      {
-                        (
-                          {
-                            "2": "ABC",
-                            "3": "DEF",
-                            "4": "GHI",
-                            "5": "JKL",
-                            "6": "MNO",
-                            "7": "PQRS",
-                            "8": "TUV",
-                            "9": "WXYZ",
-                          } as Record<string, string>
-                        )[k]
-                      }
-                    </small>
-                  </button>
-                ),
-              )}
-            </div>
-            <button
-              className="dial-call"
-              disabled={!digits}
-              aria-label="模拟拨号"
-              onClick={() => {
-                setCall(digits);
-                const i = items.find((i) => meta(i, "number") === digits);
-                if (i) p.onRead(i.id);
-              }}
-            >
-              <Phone size={24} />
-            </button>
-            <button onClick={() => setDigits((s) => s.slice(0, -1))}>
-              删除
-            </button>
-          </div>
-        ) : (
-          <>
-            <SearchBox value={q} set={setQ} />
-            {list.map((i) => (
-              <button
-                className={`call-row ${meta(i, "status") === "未接" ? "missed" : ""}`}
-                key={i.id}
-                onClick={() => p.onItem(i)}
-              >
-                <Phone size={17} />
-                <span>
-                  <strong>{i.title}</strong>
-                  <small>
-                    {meta(i, "number", i.sender)} ·{" "}
-                    {meta(i, "status", "通话记录")}
-                  </small>
-                </span>
-                <time>{i.time.slice(5, 10)}</time>
-              </button>
-            ))}
-            <Empty items={list} />
-          </>
-        )}
-      </div>
-      <Tabs
-        tabs={["收藏", "最近通话", "通讯录", "拨号键盘"]}
-        value={tab}
-        set={setTab}
-        icons={[<Star />, <Clock />, <Users />, <Grid />]}
-      />
-      {call && (
-        <div className="virtual-call">
-          <small>虚拟通话</small>
-          <Avatar name={call} />
-          <h2>{call}</h2>
-          <p>这是作品内的通话模拟</p>
-          <button aria-label="挂断" onClick={() => setCall("")}>
-            <Phone />
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-export function ContactsSkin(p: Props) {
-  const { q, setQ, items } = useContent(p, "所有联系人");
-  return (
-    <div className="catalog-skin native-contacts">
-      <Header p={p} />
-      <div className="catalog-scroll">
-        <h1>通讯录</h1>
-        <SearchBox value={q} set={setQ} />
-        <button
-          className="contact-self"
-          onClick={() => {
-            if (items[0]) p.onItem(items[0]);
-            else if (p.creator) p.onAdd();
-          }}
-        >
-          <Avatar name={p.owner ?? "我"} />
-          <span>
-            <strong>{p.owner ?? "我的名片"}</strong>
-            <small>我的名片</small>
-          </span>
-        </button>
-        {groupItems(items, "所有联系人").map((g) => (
-          <section key={g}>
-            <h4 className="native-section">{g}</h4>
-            {items
-              .filter((i) => (i.folder || "所有联系人") === g)
-              .sort((a, b) => a.title.localeCompare(b.title, "zh-CN"))
-              .map((i) => (
-                <Row
-                  key={i.id}
-                  item={i}
-                  onItem={p.onItem}
-                  leading={<Avatar name={i.title} />}
-                />
-              ))}
-          </section>
-        ))}
-        <Empty items={items} />
-      </div>
-    </div>
-  );
-}
+export { PhoneSkin, ContactsSkin } from "./PhoneCall";
 type AlbumVideoItem = {
   id: string;
   title: string;
@@ -200,7 +58,7 @@ export function PhotosSkin(p: Props) {
   } | null>(null);
   const [loadingVideo, setLoadingVideo] = useState("");
   useEffect(() => {
-    if (tab !== "视频" || videos.length) return;
+    if (videos.length) return;
     let alive = true;
     void import("../albumVideoManifest")
       .then((m) => {
@@ -210,7 +68,7 @@ export function PhotosSkin(p: Props) {
     return () => {
       alive = false;
     };
-  }, [tab, videos.length]);
+  }, [videos.length]);
   const openVideo = (meta: AlbumVideoItem) => {
     setLoadingVideo(meta.id);
     void import("../albumVideoManifest")
@@ -219,17 +77,27 @@ export function PhotosSkin(p: Props) {
       .catch(() => undefined)
       .finally(() => setLoadingVideo(""));
   };
-  const list =
+  // Newest first: the photos she just added are on the first screen,
+  // not buried at the bottom of the grid.
+  const list = (
     tab === "收藏"
       ? items.filter((i) => i.favorite)
       : album
         ? items.filter((i) => (i.folder || "未分类") === album)
-        : items;
+        : items
+  )
+    .slice()
+    .reverse();
   return (
     <div className="catalog-skin native-photos">
       <Header p={p} />
       <div className="catalog-scroll">
         <h1>{album || tab}</h1>
+        {tab === "图库" && !album && (
+          <p className="media-count">
+            {items.length} 张照片 · {videos.length} 个视频
+          </p>
+        )}
         {tab === "相簿" && !album ? (
           <div className="album-grid">
             {groupItems(items, "未分类").map((g) => (
