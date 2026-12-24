@@ -107,6 +107,36 @@ export function validateLayout(raw: unknown, input: Work) {
   layout.apps.push(
     ...w.apps.filter((a) => !layout.apps.some((b) => b.id === a.id)),
   );
+  // Apps the story newly installs may already exist in a saved layout as
+  // hidden registry entries (e.g. 外卖/购物/打工/演唱会 shipped hidden in
+  // older revisions). Merging only unknown ids left them invisible forever,
+  // so light up authored-visible apps that the saved layout has hidden.
+  // The seven life apps are forced on every load: an older cached bundle
+  // may already have stamped the new revision into the saved layout
+  // without applying this fix.
+  const alwaysVisible = new Set([
+    "video",
+    "wallet",
+    "taobao",
+    "delivery",
+    "games",
+    "tickets",
+    "wallpaper",
+  ]);
+  for (const authored of w.apps) {
+    if (!authored.installed || !authored.visible) continue;
+    const saved = layout.apps.find((a) => a.id === authored.id);
+    if (!saved) continue;
+    const wasHidden = !saved.installed || !saved.visible;
+    if (!wasHidden && !alwaysVisible.has(authored.id)) continue;
+    saved.name = authored.name;
+    saved.installed = true;
+    saved.visible = true;
+    saved.folder = "";
+    if (authored.dock) saved.dock = true;
+    else if (wasHidden) saved.dock = false;
+    if (wasHidden) delete layout.positions[authored.id];
+  }
   const store = layout.apps.find((a) => a.id === "appstore");
   if (store && !input.apps.some((a) => a.id === "appstore")) {
     store.installed = true;

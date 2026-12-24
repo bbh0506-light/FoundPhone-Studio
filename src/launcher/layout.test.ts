@@ -151,3 +151,33 @@ it("keeps the player's layout across story revision bumps and merges new apps", 
   expect(merged.order).toContain(moved.id);
   expect(merged.apps.some((a) => a.id === "brand-new-app")).toBe(true);
 });
+
+it("lights up newly authored apps hidden in an old saved layout", () => {
+  const w = work();
+  const l = defaultLayout(w);
+  // Simulate a rev<=14 layout: life apps exist in registry but hidden,
+  // and an old cached bundle already stamped the current revision.
+  for (const id of ["video", "wallet", "taobao", "delivery", "games", "tickets", "wallpaper"]) {
+    const app = l.apps.find((a) => a.id === id)!;
+    app.installed = false;
+    app.visible = false;
+    app.folder = "更多应用";
+  }
+  const authored = structuredClone(w);
+  for (const id of ["video", "wallet", "taobao", "delivery", "games", "tickets", "wallpaper"]) {
+    const app = authored.apps.find((a) => a.id === id)!;
+    app.installed = true;
+    app.visible = true;
+    app.dock = false;
+    app.folder = "";
+  }
+  const merged = validateLayout(structuredClone(l), authored);
+  const page0 = packHome(homeEntries(merged), merged.positions)[0].map(
+    (c) => c.entry.key,
+  );
+  for (const id of ["video", "wallet", "taobao", "delivery", "games", "tickets", "wallpaper"]) {
+    const app = merged.apps.find((a) => a.id === id)!;
+    expect(app.installed && app.visible && !app.folder).toBe(true);
+    expect(page0).toContain(id);
+  }
+});
