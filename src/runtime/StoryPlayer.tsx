@@ -5,12 +5,9 @@ import { validateWork, type Work } from "../schema";
 import "../styles.css";
 import "./player.css";
 
-// Deep links: ?app=delivery (外卖) / taobao / wallet / games / tickets /
-// video / wallpaper / photos / phone ... opens that app right after unlock.
-export function deepLinkApp(search: string): string {
-  const app = new URLSearchParams(search).get("app") ?? "";
-  return /^[a-z][a-z0-9-]{0,40}$/.test(app) ? app : "";
-}
+// No ?app= deep links: opening the link always lands on the normal
+// phone interface (lock screen -> unlock -> home screen); apps are
+// opened by tapping their home-screen icons.
 
 function StoryPlayer() {
   const [work, setWork] = useState<Work | null>(null),
@@ -65,7 +62,7 @@ function StoryPlayer() {
   return (
     <main className="story-runtime">
       {work ? (
-        <Phone work={work} deepLinkApp={deepLinkApp(location.search)} />
+        <Phone work={work} />
       ) : (
         <p role="status">{error || "正在打开手机…"}</p>
       )}

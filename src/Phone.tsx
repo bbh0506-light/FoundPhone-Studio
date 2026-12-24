@@ -124,7 +124,6 @@ function PhoneRuntime({
   onOpen,
   runtime: external,
   onRuntime,
-  deepLinkApp = "",
 }: {
   deviceLayout: ReturnType<typeof useDeviceLayout>;
   work: Work;
@@ -135,7 +134,6 @@ function PhoneRuntime({
   onOpen?: (app: string) => void;
   runtime?: Runtime;
   onRuntime?: (s: Runtime) => void;
-  deepLinkApp?: string;
 }) {
   const [app, setApp] = useState("");
   const [homeRequest, setHomeRequest] = useState(0);
@@ -336,12 +334,7 @@ function PhoneRuntime({
       setLocked(false);
       setPinOpen(false);
       event("password", pin);
-      // ?app=delivery style deep link: land straight in that app.
-      if (
-        deepLinkApp &&
-        work.apps.some((a) => a.id === deepLinkApp && a.installed)
-      )
-        setTimeout(() => open(deepLinkApp), 60);
+      // Unlock always lands on the home screen; no auto-opening apps.
     } else {
       setPinError("密码不正确");
       setPinOpen(true);
