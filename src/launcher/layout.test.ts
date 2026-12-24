@@ -13,7 +13,7 @@ const work = () => compileStory(blank).work;
 describe("device layout", () => {
   it("keeps all 47 apps and only defaults installed", () => {
     const l = defaultLayout(work());
-    expect(l.apps).toHaveLength(50);
+    expect(l.apps).toHaveLength(54);
     expect(l.apps.filter((a) => a.installed)).toHaveLength(7);
   });
   it("packs different widget sizes and pages without overlap", () => {
@@ -52,14 +52,17 @@ describe("device layout", () => {
     expect(homeEntries(l)[0].key).toBe(before[1]);
     expect(validateLayout(JSON.parse(JSON.stringify(l)), w)).toEqual(l);
   });
-  it("rejects foreign work and unknown apps and overfilled Dock", () => {
+  it("rejects foreign work and overfilled Dock, drops unknown apps", () => {
     const w = work(),
       l = defaultLayout(w);
     l.workId = "wrong";
     expect(() => validateLayout(l, w)).toThrow();
     l.workId = w.id;
+    const removedId = l.apps[0].id;
     l.apps[0].id = "arbitrary";
-    expect(() => validateLayout(l, w)).toThrow();
+    const cleaned = validateLayout(l, w);
+    expect(cleaned.apps.some((a) => a.id === "arbitrary")).toBe(false);
+    expect(cleaned.apps.some((a) => a.id === removedId)).toBe(true);
     const t = defaultLayout(w);
     t.apps.slice(0, 5).forEach((a) => {
       a.installed = true;
@@ -118,26 +121,33 @@ it("migrates preview folders once while preserving custom folders and widgets", 
   ).toBe("作者新建文件夹");
 });
 
-it("respects author-removed apps and resets layout on story revision bump", () => {
+it("keeps the player's layout across story revision bumps and merges new apps", () => {
   const w = work();
-  w.apps = w.apps.map((a) =>
-    a.id === "appstore" ? { ...a, installed: false, visible: false } : a,
-  );
   const l = defaultLayout(w);
-  expect(l.apps.find((a) => a.id === "appstore")).toMatchObject({
-    installed: false,
-    visible: false,
-  });
   const stale = structuredClone(l);
   stale.workRevision = w.updatedAt - 1;
-  stale.apps.forEach((a) => {
-    a.installed = true;
-    a.visible = true;
-    a.dock = false;
+  const moved = stale.apps.find((a) => a.installed && a.visible && !a.dock)!;
+  moved.folder = "我的文件夹";
+  stale.positions[moved.id] = { page: 1, x: 2, y: 3 };
+  stale.order = [moved.id];
+  // Simulate a newer story that adds an app the saved layout does not know.
+  const newer = structuredClone(w);
+  newer.updatedAt = w.updatedAt + 1;
+  newer.apps.push({
+    id: "brand-new-app",
+    name: "新软件",
+    installed: true,
+    visible: true,
+    dock: false,
+    folder: "",
+    icon: "",
   });
-  const reset = validateLayout(stale, w);
-  expect(reset.workRevision).toBe(w.updatedAt);
-  expect(reset.apps.filter((a) => a.installed && a.visible)).toEqual(
-    l.apps.filter((a) => a.installed && a.visible),
+  const merged = validateLayout(stale, newer);
+  expect(merged.workRevision).toBe(newer.updatedAt);
+  expect(merged.apps.find((a) => a.id === moved.id)!.folder).toBe(
+    "我的文件夹",
   );
+  expect(merged.positions[moved.id]).toEqual({ page: 1, x: 2, y: 3 });
+  expect(merged.order).toContain(moved.id);
+  expect(merged.apps.some((a) => a.id === "brand-new-app")).toBe(true);
 });

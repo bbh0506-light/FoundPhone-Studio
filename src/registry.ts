@@ -31,6 +31,10 @@ import {
   AtSign,
   Send,
   Tv,
+  Gamepad2,
+  Ticket,
+  Clapperboard,
+  ImagePlus,
   type LucideIcon,
 } from "lucide-react";
 export type EngineKind =
@@ -179,6 +183,10 @@ const definitions: [
   ["fromm", "fromm", "messaging", "#f5e900", MessageCircle, ["聊天"]],
   ["appstore", "App Store", "system", "#087cff", ShoppingBag, ["搜索"]],
   ["threads", "Threads", "social", "#4d5150", AtSign, ["动态", "回复"]],
+  ["video", "视频", "media", "#e5484d", Clapperboard, ["推荐"]],
+  ["games", "打工", "system", "#f59e0b", Gamepad2, ["小游戏"]],
+  ["tickets", "演唱会", "records", "#7b4fd0", Ticket, ["抽选", "票夹"]],
+  ["wallpaper", "壁纸", "media", "#0ea5a4", ImagePlus, ["壁纸库"]],
 ];
 export const registry: AppPlugin[] = definitions.map(
   ([id, name, engine, color, icon, tabs]) => ({

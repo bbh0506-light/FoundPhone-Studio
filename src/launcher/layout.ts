@@ -84,11 +84,18 @@ export function validateLayout(raw: unknown, input: Work) {
   const w = ensureAppStore(input);
   const layout = layoutSchema.parse(raw);
   if (layout.workId !== w.id) throw Error("布局属于其他作品");
-  // Story revision bump resets the save; reset the home layout with it so
-  // apps the author removed do not linger on returning players' desktops.
-  if (layout.workRevision !== w.updatedAt) return defaultLayout(input);
+  // Keep the player's desktop across story revisions: drop apps that no
+  // longer exist, keep positions/order for the rest, and merge in new apps
+  // below. Never reset the layout just because updatedAt changed.
+  layout.workRevision = w.updatedAt;
   const known = new Set(w.apps.map((a) => a.id));
-  if (layout.apps.some((a) => !known.has(a.id))) throw Error("布局含未注册App");
+  layout.apps = layout.apps.filter((a) => known.has(a.id));
+  layout.order = layout.order.filter(
+    (id) => known.has(id) || layout.widgets.some((wd) => wd.id === id),
+  );
+  for (const key of Object.keys(layout.positions))
+    if (!known.has(key) && !layout.widgets.some((wd) => wd.id === key))
+      delete layout.positions[key];
   if (new Set(layout.apps.map((a) => a.id)).size !== layout.apps.length)
     throw Error("App ID重复");
   if (new Set(layout.widgets.map((a) => a.id)).size !== layout.widgets.length)

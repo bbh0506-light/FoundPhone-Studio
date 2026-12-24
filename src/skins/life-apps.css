@@ -1,0 +1,52 @@
+.life-app{display:flex;flex-direction:column;height:100%;background:#f6f6f8;color:#111}
+.life-header{display:flex;align-items:center;justify-content:space-between;padding:54px 16px 10px;background:#fff;border-bottom:1px solid #e5e5ea}
+.life-header button{border:0;background:none;font-size:28px;line-height:1;cursor:pointer;padding:0 8px}
+.life-header strong{font-size:17px}
+.life-header span{width:32px}
+.life-scroll{flex:1;overflow-y:auto;padding:14px 14px 28px}
+.life-hint{color:#666;font-size:13px;margin:4px 2px 12px}
+.life-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;font:inherit}
+.life-row.static{cursor:default}
+.life-row>span:nth-child(2),.life-row>span:first-child{flex:1;display:flex;flex-direction:column;gap:2px}
+.life-row small,.life-card small{color:#888}
+.life-row em{font-style:normal;color:#007aff;font-size:13px}
+.life-row em.plus{color:#1a9e4b}
+.life-row-icon{font-size:22px}
+.life-card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.life-card input{border:1px solid #ddd;border-radius:10px;padding:10px 12px;font:inherit}
+.life-primary{border:0;border-radius:12px;background:#007aff;color:#fff;padding:12px;font:inherit;font-weight:600;cursor:pointer}
+.life-primary.red{background:#e5484d}
+.life-primary.ghost{background:#e9e9ee;color:#111}
+.life-balance{background:linear-gradient(135deg,#3b2d8f,#7b4fd0);color:#fff;border-radius:20px;padding:22px;margin-bottom:14px;display:flex;flex-direction:column;gap:4px}
+.life-balance strong{font-size:38px}
+.life-balance span{opacity:.85;font-size:13px}
+.life-chips{display:flex;flex-wrap:wrap;gap:8px}
+.life-chips button{border:1px solid #f0c9ca;background:#fff5f5;border-radius:999px;padding:7px 12px;cursor:pointer;font:inherit}
+.life-chips button.on{background:#e5484d;color:#fff;border-color:#e5484d}
+.life-opened{background:#fff3d6;border-radius:12px;padding:12px;margin:0 0 12px;font-size:14px}
+.life-section{margin:18px 2px 10px;font-size:16px}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.life-product{background:#fff;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.life-product img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.life-product-emoji{font-size:52px;text-align:center;padding:18px 0}
+.life-product button{border:0;background:#fff0e6;color:#e05a00;border-radius:10px;padding:9px;font:inherit;font-weight:600;cursor:pointer}
+.life-line{margin:0;font-size:14px}
+.life-line-row{display:flex;justify-content:space-between;align-items:center}
+.life-line-row button{border:0;background:#fff3e0;color:#e05a00;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.life-stages{display:flex;gap:6px}
+.life-stages span{flex:1;text-align:center;font-size:12px;color:#999;background:#f0f0f3;border-radius:8px;padding:6px 0}
+.life-stages span.on{background:#ffe3c2;color:#b34a00;font-weight:700}
+.life-big-tap{border:0;border-radius:16px;background:#ffd9ec;padding:30px 12px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.life-big-tap.reaction-wait{background:#f3c2c2}
+.life-big-tap.reaction-go{background:#8fe3a8}
+.life-memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.life-memory button{aspect-ratio:1;border:0;border-radius:14px;background:#e7e2ff;font-size:26px;cursor:pointer}
+.life-ticket{display:flex;flex-direction:column;align-items:center;gap:8px;background:#111;color:#fff;border-radius:16px;padding:16px}
+.life-qr{display:grid;grid-template-columns:repeat(7,14px);gap:2px;background:#fff;padding:8px;border-radius:8px}
+.life-qr i{width:14px;height:14px;background:#fff}
+.life-qr i.on{background:#111}
+.life-wallpaper-preview{width:100%;max-height:340px;object-fit:cover;border-radius:16px}
+.life-wallpaper-cell{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:none}
+.life-wallpaper-cell img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.life-wallpaper-cell.on{outline:3px solid #007aff}
+.life-wallpaper-cell span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;border-radius:6px;padding:2px 7px}

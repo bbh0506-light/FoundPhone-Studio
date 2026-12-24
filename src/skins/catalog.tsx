@@ -12,6 +12,7 @@ function skin<T>(load: () => Promise<T>, name: keyof T) {
 }
 const mymy = () => import("../vendor/mymy/Apps");
 const baekhyun = () => import("./BaekhyunSocial");
+const life = () => import("./LifeApps");
 export const catalogSkins = {
   kakao: skin(mymy, "MymyKakao"),
   fromm: skin(messaging, "FrommSkin"),
@@ -30,7 +31,7 @@ export const catalogSkins = {
   music: skin(system, "MusicSkin"),
   maps: skin(baekhyun, "HannamMapsSkin"),
   weather: skin(system, "WeatherSkin"),
-  wallet: skin(system, "WalletSkin"),
+  wallet: skin(life, "WalletAppSkin"),
   health: skin(system, "HealthSkin"),
   find: skin(system, "FindSkin"),
   messages: skin(messaging, "MessagesSkin"),
@@ -56,6 +57,10 @@ export const catalogSkins = {
   tiktok: skin(media, "TikTokSkin"),
   netflix: skin(media, "NetflixSkin"),
   alipay: skin(commerce, "AlipaySkin"),
-  taobao: skin(commerce, "TaobaoSkin"),
-  delivery: skin(commerce, "DeliverySkin"),
+  taobao: skin(life, "ShoppingAppSkin"),
+  delivery: skin(life, "DeliveryAppSkin"),
+  video: skin(life, "VideoAppSkin"),
+  games: skin(life, "GamesAppSkin"),
+  tickets: skin(life, "TicketsAppSkin"),
+  wallpaper: skin(life, "WallpaperAppSkin"),
 };

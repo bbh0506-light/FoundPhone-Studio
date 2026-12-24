@@ -13,7 +13,7 @@ test("development preview contains generic placeholders", async ({
   expect(Object.values(standard.data).flat()).toHaveLength(0);
   expect(
     preview.apps.filter((a: { installed: boolean }) => a.installed),
-  ).toHaveLength(50);
+  ).toHaveLength(54);
   expect(preview.id).not.toBe(standard.id);
   for (const app of preview.apps)
     expect(preview.data[app.id]?.length).toBeGreaterThan(0);

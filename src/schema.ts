@@ -183,6 +183,33 @@ export function initialRuntime(w: Work): Runtime {
     trace: [],
   };
 }
+// Carry a saved runtime across story revisions: keep every piece of player
+// state (chat logs in ui, read flags, messages, notifications, progress) and
+// only fill in defaults for fields the older save may not have. A revision
+// bump must never wipe the player's phone.
+export function migrateRuntime(w: Work, saved: Runtime): Runtime {
+  const fresh = initialRuntime(w);
+  return {
+    ...fresh,
+    ...saved,
+    workId: w.id,
+    revision: w.updatedAt,
+    variables: { ...fresh.variables, ...saved.variables },
+    ui: saved.ui ?? {},
+    messages: saved.messages ?? {},
+    scheduled: saved.scheduled ?? [],
+    visited: saved.visited ?? [],
+    read: saved.read ?? [],
+    clues: saved.clues ?? [],
+    unlocked: saved.unlocked ?? [],
+    hidden: saved.hidden ?? [],
+    completed: saved.completed ?? [],
+    notifications: saved.notifications ?? [],
+    endings: saved.endings ?? [],
+    choices: saved.choices ?? [],
+    trace: saved.trace ?? [],
+  };
+}
 export function makeItem(partial: Partial<Item> = {}): Item {
   return itemSchema.parse({
     id: uid(),

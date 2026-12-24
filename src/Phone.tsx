@@ -56,6 +56,7 @@ import {
 import { getApp, type AppPlugin } from "./registry";
 import {
   initialRuntime,
+  migrateRuntime,
   safeMedia,
   wallpaperClass,
   wallpaperStyle,
@@ -143,7 +144,46 @@ function PhoneRuntime({
   const [recent, setRecent] = useState<string[]>([]);
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
-  const [openedApps, setOpenedApps] = useState<string[]>([]);
+  const [openedApps, setOpenedApps] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem("baekhyun-opened-apps");
+      const parsed: unknown = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed)
+        ? parsed.filter((v): v is string => typeof v === "string")
+        : [];
+    } catch {
+      return [];
+    }
+  });
+  const [wallpaperOverride, setWallpaperOverride] = useState<string>(() => {
+    try {
+      return localStorage.getItem("baekhyun-wallpaper") ?? "";
+    } catch {
+      return "";
+    }
+  });
+  useEffect(() => {
+    const sync = () => {
+      try {
+        setWallpaperOverride(localStorage.getItem("baekhyun-wallpaper") ?? "");
+      } catch {
+        setWallpaperOverride("");
+      }
+    };
+    window.addEventListener("baekhyun-wallpaper-changed", sync);
+    return () => window.removeEventListener("baekhyun-wallpaper-changed", sync);
+  }, []);
+  useEffect(() => {
+    const onBanner = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (text) {
+        setBanner(text);
+        setTimeout(() => setBanner(""), 5000);
+      }
+    };
+    window.addEventListener("baekhyun-phone-banner", onBanner);
+    return () => window.removeEventListener("baekhyun-phone-banner", onBanner);
+  }, []);
   const appRef = useRef("");
   appRef.current = app;
   const noticesSeen = useRef(0);
@@ -208,12 +248,10 @@ function PhoneRuntime({
       .get(work.id)
       .then((saved) => {
         if (!active) return;
-        if (saved && saved.state.revision === work.updatedAt)
-          setOwn(saved.state);
-        else {
-          setOwn(dispatch(work, initialRuntime(work), "start"));
-          if (saved) setLoadError("作品已更新，已开始新的进度。");
-        }
+        if (saved && saved.state.workId === work.id)
+          // Keep the player's phone across revisions: migrate, never reset.
+          setOwn(migrateRuntime(work, saved.state));
+        else setOwn(dispatch(work, initialRuntime(work), "start"));
         setReady(true);
       })
       .catch(() => {
@@ -272,7 +310,15 @@ function PhoneRuntime({
   };
   const open = (id: string) => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
-    setOpenedApps((v) => (v.includes(id) ? v : [...v, id]));
+    setOpenedApps((v) => {
+      const next = v.includes(id) ? v : [...v, id];
+      try {
+        localStorage.setItem("baekhyun-opened-apps", JSON.stringify(next));
+      } catch {
+        // badge state is best-effort
+      }
+      return next;
+    });
     setApp(id);
     setKeyboard(false);
     setRecent((v) => [id, ...v.filter((a) => a !== id)].slice(0, 8));
@@ -310,6 +356,12 @@ function PhoneRuntime({
   }, [s.notifications.length, locked, work.phone.notifications]);
   useEffect(() => {
     if (creator || locked || !ready) return;
+    try {
+      if (localStorage.getItem("baekhyun-welcome-banners")) return;
+      localStorage.setItem("baekhyun-welcome-banners", "1");
+    } catch {
+      return;
+    }
     const timers = [
       setTimeout(() => {
         if (appRef.current !== "kakao")
@@ -339,8 +391,8 @@ function PhoneRuntime({
     >
       <KeyboardContext.Provider value={setKeyboard}>
         <div
-          className={`phone-screen ${wallpaperClass(work.phone.wallpaper)} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
-          style={wallpaperStyle(work.phone.wallpaper)}
+          className={`phone-screen ${wallpaperClass(wallpaperOverride || work.phone.wallpaper)} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
+          style={wallpaperStyle(wallpaperOverride || work.phone.wallpaper)}
           data-app={app}
           onDragStart={(e) => e.preventDefault()}
           onPointerDown={(e) => {
@@ -506,7 +558,14 @@ function PhoneRuntime({
                 }
                 storeOpen={app === "appstore"}
                 closeStore={() => setApp("")}
-                work={work}
+                work={
+                  wallpaperOverride
+                    ? {
+                        ...work,
+                        phone: { ...work.phone, wallpaper: wallpaperOverride },
+                      }
+                    : work
+                }
                 layout={deviceLayout.layout}
                 change={deviceLayout.change}
                 importLayout={deviceLayout.importLayout}

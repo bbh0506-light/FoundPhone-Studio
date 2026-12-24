@@ -183,9 +183,42 @@ export function ContactsSkin(p: Props) {
     </div>
   );
 }
+type AlbumVideoItem = {
+  id: string;
+  title: string;
+  durationLabel: string;
+  poster: string;
+  parts: number;
+};
 export function PhotosSkin(p: Props) {
   const { tab, setTab, q, setQ, items } = useContent(p, "图库");
   const [album, setAlbum] = useState("");
+  const [videos, setVideos] = useState<AlbumVideoItem[]>([]);
+  const [playing, setPlaying] = useState<{
+    meta: AlbumVideoItem;
+    src: string;
+  } | null>(null);
+  const [loadingVideo, setLoadingVideo] = useState("");
+  useEffect(() => {
+    if (tab !== "视频" || videos.length) return;
+    let alive = true;
+    void import("../albumVideoManifest")
+      .then((m) => {
+        if (alive) setVideos(m.albumVideoMetas);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [tab, videos.length]);
+  const openVideo = (meta: AlbumVideoItem) => {
+    setLoadingVideo(meta.id);
+    void import("../albumVideoManifest")
+      .then((m) => m.loadAlbumVideoSrc(meta))
+      .then((src) => setPlaying({ meta, src }))
+      .catch(() => undefined)
+      .finally(() => setLoadingVideo(""));
+  };
   const list =
     tab === "收藏"
       ? items.filter((i) => i.favorite)
@@ -211,6 +244,25 @@ export function PhotosSkin(p: Props) {
               </button>
             ))}
           </div>
+        ) : tab === "视频" ? (
+          <>
+            <div className="photo-mosaic">
+              {videos.map((v) => (
+                <button
+                  aria-label={`播放${v.title}`}
+                  key={v.id}
+                  className="photo-video-cell"
+                  onClick={() => openVideo(v)}
+                >
+                  <img loading="lazy" alt={v.title} src={v.poster} />
+                  <span className="photo-video-badge">
+                    {loadingVideo === v.id ? "加载中…" : `▶ ${v.durationLabel}`}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <p className="media-count">{videos.length} 个视频</p>
+          </>
         ) : (
           <>
             <SearchBox value={q} set={setQ} />
@@ -219,11 +271,9 @@ export function PhotosSkin(p: Props) {
                 <button
                   aria-label={`查看${i.title}`}
                   key={i.id}
-                  className={tab === "视频" ? "photo-video-cell" : ""}
                   onClick={() => p.onItem(i)}
                 >
                   <Media item={i} />
-                  {tab === "视频" && <span className="photo-video-badge">▶ 0:12</span>}
                   {i.favorite && <Heart size={12} fill="white" />}
                 </button>
               ))}
@@ -242,6 +292,26 @@ export function PhotosSkin(p: Props) {
         }}
         icons={[<Image />, <Folder />, <Clapperboard />, <Heart />]}
       />
+      {playing && (
+        <div className="album-video-player">
+          <button
+            className="album-video-close"
+            aria-label="关闭视频"
+            onClick={() => setPlaying(null)}
+          >
+            ✕
+          </button>
+          <video
+            key={playing.meta.id}
+            src={playing.src}
+            poster={playing.meta.poster}
+            controls
+            autoPlay
+            playsInline
+          />
+          <p>{playing.meta.title}</p>
+        </div>
+      )}
     </div>
   );
 }

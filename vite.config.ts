@@ -27,7 +27,8 @@ export default defineConfig(({ command }) => ({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg}"],
-        maximumFileSizeToCacheInBytes: 4000000,
+        globIgnores: ["**/douyinVideos-*.js", "**/v[0-9][0-9]-*.js"],
+        maximumFileSizeToCacheInBytes: 10000000,
       },
     }),
   ],

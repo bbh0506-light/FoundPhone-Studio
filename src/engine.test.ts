@@ -8,10 +8,34 @@ import {
   visible,
   validateGraph,
 } from "./engine";
-import { initialRuntime, validateWork, safeMedia } from "./schema";
+import {
+  initialRuntime,
+  migrateRuntime,
+  validateWork,
+  safeMedia,
+} from "./schema";
 import { parseChat, parseCsv } from "./chat";
 import { registry } from "./registry";
 describe("story progression", () => {
+  it("migrates a save across revisions without wiping player state", () => {
+    const w = createWork();
+    const saved = initialRuntime(w);
+    saved.revision = w.updatedAt - 1;
+    saved.read = ["kakao-1"];
+    saved.visited = ["kakao", "fromm"];
+    saved.notifications = ["旧通知"];
+    saved.ui = { kakao: { chatLog: ["我发的消息"] } };
+    saved.variables = { ...saved.variables, coins: 506 };
+    const newer = structuredClone(w);
+    newer.updatedAt = w.updatedAt + 1;
+    const migrated = migrateRuntime(newer, saved);
+    expect(migrated.revision).toBe(newer.updatedAt);
+    expect(migrated.read).toEqual(["kakao-1"]);
+    expect(migrated.visited).toEqual(["kakao", "fromm"]);
+    expect(migrated.notifications).toEqual(["旧通知"]);
+    expect(migrated.ui).toEqual({ kakao: { chatLog: ["我发的消息"] } });
+    expect(migrated.variables.coins).toBe(506);
+  });
   it("keeps the clock fixed when fixedClock is set", () => {
     const w = createWork();
     w.phone.fixedClock = true;
@@ -121,7 +145,7 @@ describe("import and schema safety", () => {
   });
   it("registers all 50 named apps with editable story data", () => {
     const w = createWork();
-    expect(registry).toHaveLength(50);
+    expect(registry).toHaveLength(54);
     for (const a of registry) {
       expect(w.apps.some((x) => x.id === a.id)).toBe(true);
       expect(w.data[a.id].length).toBeGreaterThan(0);
